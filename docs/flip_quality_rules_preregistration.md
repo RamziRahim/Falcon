@@ -1,6 +1,6 @@
 # Flip quality rules (real downtrend, fresh flip, not extended) — pre-registration
 
-**Status: DRAFT (2026-11-29), waiting for IA's "freeze"**
+**Status: FROZEN on 2026-11-29 14:52 IST** (by IA, numbers as proposed)
 
 ## Question
 
