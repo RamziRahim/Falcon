@@ -1,0 +1,13 @@
+Informational study, all top-500 stocks, setups 2001-2026 (horizon from entry).
+
+=== horizon 13 weeks ===
+no filter                       a  (first higher low)    n  6458 | straight 47.9% | dip_bo  7.3% | dip_fail 11.2% | stop 33.0% | none  0.6% || dipped to a real higher low 18.5%, of which broke out 39.6%
+no filter                       a2 (second higher low)   n  3000 | straight 47.0% | dip_bo  8.2% | dip_fail 10.5% | stop 33.7% | none  0.6% || dipped to a real higher low 18.7%, of which broke out 43.8%
+monthly 10-month average (FM)   a  (first higher low)    n  3608 | straight 52.8% | dip_bo  7.5% | dip_fail  9.5% | stop 29.7% | none  0.4% || dipped to a real higher low 17.0%, of which broke out 44.1%
+monthly 10-month average (FM)   a2 (second higher low)   n  2546 | straight 48.7% | dip_bo  7.9% | dip_fail 10.3% | stop 32.8% | none  0.4% || dipped to a real higher low 18.1%, of which broke out 43.4%
+
+=== horizon 26 weeks ===
+no filter                       a  (first higher low)    n  6458 | straight 47.9% | dip_bo  8.9% | dip_fail  9.8% | stop 33.2% | none  0.2% || dipped to a real higher low 18.6%, of which broke out 47.5%
+no filter                       a2 (second higher low)   n  3000 | straight 47.2% | dip_bo  9.8% | dip_fail  9.0% | stop 33.8% | none  0.2% || dipped to a real higher low 18.8%, of which broke out 52.2%
+monthly 10-month average (FM)   a  (first higher low)    n  3608 | straight 52.9% | dip_bo  8.9% | dip_fail  8.2% | stop 29.8% | none  0.3% || dipped to a real higher low 17.1%, of which broke out 52.0%
+monthly 10-month average (FM)   a2 (second higher low)   n  2546 | straight 48.8% | dip_bo  9.5% | dip_fail  8.7% | stop 33.0% | none  0.1% || dipped to a real higher low 18.2%, of which broke out 52.3%
