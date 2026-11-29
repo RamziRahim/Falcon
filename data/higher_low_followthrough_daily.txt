@@ -1,0 +1,19 @@
+Informational study (D), all top-500 stocks, setups 2001-2026 (horizon from entry).
+
+=== horizon 2 weeks ===
+no filter                       a  (first higher low)    n 23499 | straight 44.0% | dip_bo  4.8% | dip_fail 14.7% | stop 31.4% | none  5.2% || dipped to a real higher low 19.5%, of which broke out 24.5%
+no filter                       a2 (second higher low)   n  9870 | straight 43.0% | dip_bo  4.5% | dip_fail 15.2% | stop 32.0% | none  5.3% || dipped to a real higher low 19.7%, of which broke out 22.7%
+10-period rising average (FM)   a  (first higher low)    n 13065 | straight 47.5% | dip_bo  4.8% | dip_fail 13.8% | stop 29.4% | none  4.5% || dipped to a real higher low 18.6%, of which broke out 25.9%
+10-period rising average (FM)   a2 (second higher low)   n  8732 | straight 43.9% | dip_bo  4.6% | dip_fail 15.1% | stop 31.5% | none  4.9% || dipped to a real higher low 19.7%, of which broke out 23.3%
+
+=== horizon 4 weeks ===
+no filter                       a  (first higher low)    n 23499 | straight 44.9% | dip_bo  8.9% | dip_fail 12.9% | stop 32.7% | none  0.6% || dipped to a real higher low 21.8%, of which broke out 40.9%
+no filter                       a2 (second higher low)   n  9870 | straight 44.0% | dip_bo  9.2% | dip_fail 13.1% | stop 33.0% | none  0.7% || dipped to a real higher low 22.3%, of which broke out 41.3%
+10-period rising average (FM)   a  (first higher low)    n 13065 | straight 48.3% | dip_bo  8.8% | dip_fail 12.1% | stop 30.5% | none  0.4% || dipped to a real higher low 20.9%, of which broke out 42.3%
+10-period rising average (FM)   a2 (second higher low)   n  8732 | straight 44.8% | dip_bo  9.4% | dip_fail 12.8% | stop 32.4% | none  0.6% || dipped to a real higher low 22.2%, of which broke out 42.4%
+
+=== horizon 13 weeks ===
+no filter                       a  (first higher low)    n 23499 | straight 45.0% | dip_bo 11.5% | dip_fail 10.6% | stop 32.8% | none  0.0% || dipped to a real higher low 22.1%, of which broke out 52.1%
+no filter                       a2 (second higher low)   n  9870 | straight 44.2% | dip_bo 11.8% | dip_fail 10.8% | stop 33.2% | none  0.1% || dipped to a real higher low 22.6%, of which broke out 52.3%
+10-period rising average (FM)   a  (first higher low)    n 13065 | straight 48.3% | dip_bo 11.3% | dip_fail  9.8% | stop 30.6% | none  0.0% || dipped to a real higher low 21.1%, of which broke out 53.4%
+10-period rising average (FM)   a2 (second higher low)   n  8732 | straight 45.0% | dip_bo 11.9% | dip_fail 10.6% | stop 32.5% | none  0.1% || dipped to a real higher low 22.5%, of which broke out 52.9%

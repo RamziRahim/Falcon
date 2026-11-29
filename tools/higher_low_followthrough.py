@@ -22,16 +22,22 @@ sys.path.insert(0, ".")
 import numpy as np
 import pandas as pd
 
-from backtesting.structure_flip import STOP_BUF, filter_signals, find_signals, monthly_uptrend, swing_lows
+from backtesting.structure_flip import STOP_BUF, filter_signals, find_signals, monthly_uptrend, swing_lows, weekly_uptrend
+TF = sys.argv[1] if len(sys.argv) > 1 else "W"          # "D": daily flips (k = 3) in a weekly FM uptrend, calendar-time limits
 from tests.run_ethical_filter_history import load
 
 panel = load("ALL", None)
 s = panel.sessions
 H = np.asarray(panel.high, float); L = np.asarray(panel.low, float); O = np.asarray(panel.open, float)
 col = {e: j for j, e in enumerate(panel.high.columns)}
-lows = swing_lows(panel, "W")
-first, second = find_signals(panel, "W"), find_signals(panel, "W", second=True)
-fm = monthly_uptrend(panel, "FM")
+lows = swing_lows(panel, TF)
+if TF == "D":
+    first = find_signals(panel, "D", expiry=65, hl1_bars=130)
+    second = find_signals(panel, "D", second=True, expiry=65, hl1_bars=130)
+    fm = weekly_uptrend(panel, "FM")
+else:
+    first, second = find_signals(panel, "W"), find_signals(panel, "W", second=True)
+    fm = monthly_uptrend(panel, "FM")
 sets = {"a  (first higher low)": first, "a2 (second higher low)": second}
 end = pd.Timestamp("2026-10-30")
 nmax = int(np.searchsorted(s, end, side="right"))
@@ -63,10 +69,10 @@ def classify(sg, weeks):
 
 
 KEYS = ["straight", "dip_bo", "dip_fail", "stop", "none"]
-print("Informational study, all top-500 stocks, setups 2001-2026 (horizon from entry).")
-for weeks in (13, 26):
+print(f"Informational study ({TF}), all top-500 stocks, setups 2001-2026 (horizon from entry).")
+for weeks in ((13, 26) if TF == "W" else (2, 4, 13)):
     print(f"\n=== horizon {weeks} weeks ===")
-    for filt in ("no filter", "monthly 10-month average (FM)"):
+    for filt in ("no filter", "10-period rising average (FM)"):
         for name, sigs in sets.items():
             ss = sigs if filt == "no filter" else filter_signals(sigs, fm)
             c = pd.Series([classify(x, weeks) for x in ss]).dropna().value_counts()
