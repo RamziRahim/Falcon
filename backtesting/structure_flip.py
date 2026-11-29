@@ -75,7 +75,7 @@ def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
         highs, lows = [], []                                 # confirmed swing bars, in order
         state, brk = None, None
 
-        def emit(b, hl, hhv, fall):
+        def emit(b, hl, hhv, fall, deep):
             cancel = None
             for q in range(b + 1, min(n, b + 1 + exp)):
                 if cc[q] < hl:
@@ -83,7 +83,7 @@ def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
                     break
             if cancel is None:
                 cancel = int(end[min(n - 1, b + exp)])
-            sigs.append({"entity": e, "sig_idx": int(end[b]), "cancel_idx": cancel, "hl": hl, "hh": hhv, "fall": fall})
+            sigs.append({"entity": e, "sig_idx": int(end[b]), "cancel_idx": cancel, "hl": hl, "hh": hhv, "fall": fall, "deep": deep})
 
         for b in range(n):
             if state == "broken" and cc[b] < brk["L2"]:
@@ -101,7 +101,7 @@ def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
                     if ll[j] > brk["L2"]:
                         hl, hhv = float(ll[j]), float(hh[brk["bar"]:b + 1].max())
                         if not second:
-                            emit(b, hl, hhv, brk["fall"])
+                            emit(b, hl, hhv, brk["fall"], brk["L2"])
                             state = None
                         else:
                             brk.update(hl1=hl, hh1=hhv, hl1_bar=b)
@@ -110,7 +110,7 @@ def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
                         state = None
                 elif state == "hh2" and j >= brk["hh2_bar"]:
                     if ll[j] > brk["hl1"]:
-                        emit(b, float(ll[j]), float(hh[brk["hh2_bar"]:b + 1].max()), brk["fall"])
+                        emit(b, float(ll[j]), float(hh[brk["hh2_bar"]:b + 1].max()), brk["fall"], brk["hl1"])
                     state = None
             if state == "hl1" and b > brk["hl1_bar"] and cc[b] > brk["hh1"]:
                 state, brk["hh2_bar"] = "hh2", b
@@ -135,8 +135,12 @@ def _first_after(lw, idx):
     return lo
 
 
-def run_flip(panel, start, end, tf, entry, exit_rule, signals, lows, cost=None, stats=None, time_exit=130):
-    assert entry in ("a", "b") and exit_rule in ("STR", "R2", "R3", "T26", "LL", "H2", "H3")
+def run_flip(panel, start, end, tf, entry, exit_rule, signals, lows, cost=None, stats=None, time_exit=130,
+             be_at_breakout=False, tp_at_breakout=False, max_hold=None, stop_key="hl"):
+    """be_at_breakout / tp_at_breakout / max_hold / stop_key / exit_rule "WIN":
+    docs/higher_low_breakout_checkpoint_preregistration.md (defaults = earlier behaviour)."""
+    assert entry in ("a", "b") and exit_rule in ("STR", "R2", "R3", "T26", "LL", "H2", "H3", "WIN")
+    stop_of = lambda s_: s_[stop_key] * (1 - STOP_BUF)
     ledger = Ledger(cost or CostModel())
     sessions = panel.sessions
     st = stats if stats is not None else {}
@@ -158,7 +162,9 @@ def run_flip(panel, start, end, tf, entry, exit_rule, signals, lows, cost=None, 
             o = opens.get(e, np.nan)
             if not np.isfinite(o):
                 continue
-            if exit_rule == "T26" and i - m["entry_idx"] >= time_exit:
+            if max_hold is not None and i - m["entry_idx"] >= max_hold:
+                ledger.sell(day, e, o, _adv(panel, i, e), "WINDOW")
+            elif exit_rule == "T26" and i - m["entry_idx"] >= time_exit:
                 ledger.sell(day, e, o, _adv(panel, i, e), "TIME")
             elif exit_rule == "LL" and m.get("ll_exit"):
                 ledger.sell(day, e, o, _adv(panel, i, e), "LOWER_LOW")
@@ -183,7 +189,7 @@ def run_flip(panel, start, end, tf, entry, exit_rule, signals, lows, cost=None, 
             st["signals"] = st.get("signals", 0) + 1
             if entry == "a":
                 o = opens.get(s_["entity"], np.nan)
-                if np.isfinite(o) and o > s_["hl"] * (1 - STOP_BUF):
+                if np.isfinite(o) and o > stop_of(s_):
                     new.append((s_, float(o)))
             else:
                 pending.append(s_)
@@ -207,10 +213,10 @@ def run_flip(panel, start, end, tf, entry, exit_rule, signals, lows, cost=None, 
                 st["slot_full_skips"] = st.get("slot_full_skips", 0) + 1
                 continue
             eq_now = ledger.cash + sum(ledger.value(x, opens) for x in ledger.shares)
-            stop = s_["hl"] * (1 - STOP_BUF)
+            stop = stop_of(s_)
             if px <= stop:
                 continue
-            extra = {"stop": stop, "entry_idx": i, "sig_idx": s_["sig_idx"], "ref_low": s_["hl"], "px": px,
+            extra = {"stop": stop, "entry_idx": i, "sig_idx": s_["sig_idx"], "ref_low": s_["hl"], "px": px, "bo": s_["hh"],
                      "target": px + rmult * (px - stop) if rmult else None,
                      "half_level": px + hmult * (px - stop) if hmult else None}
             if ledger.buy(day, e, px, min(eq_now / SLOTS, ledger.cash * 0.995), _adv(panel, i, e), extra):
@@ -227,6 +233,15 @@ def run_flip(panel, start, end, tf, entry, exit_rule, signals, lows, cost=None, 
                 ledger.sell(day, e, o if gap else m["stop"], _adv(panel, i, e), "STOP")
                 continue
             hi = highs.get(e, np.nan)
+            if (be_at_breakout or tp_at_breakout) and not m.get("bo_hit") and np.isfinite(hi) and hi > m["bo"]:
+                m["bo_hit"] = True
+                st["bo_hits"] = st.get("bo_hits", 0) + 1
+                if tp_at_breakout:
+                    gap = np.isfinite(o) and o > m["bo"]          # opened above the level (incl. the entry day)
+                    ledger.sell(day, e, o if gap else m["bo"], _adv(panel, i, e), "BREAKOUT_TP")
+                    continue
+                if m["px"] > m["stop"]:
+                    m["pending_stop"], m["pending_from"] = m["px"], i + 1
             if m.get("half_level") is not None and not m.get("half_done") and np.isfinite(hi) and hi >= m["half_level"]:
                 gap = m["entry_idx"] < i and np.isfinite(o) and o > m["half_level"]
                 pxh = o if gap else m["half_level"]
