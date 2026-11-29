@@ -117,3 +117,29 @@ A pass means "candidate for paper trading"; IA decides. No re-tuning, no extra v
   - `find_signals` also records `deep`: `L2` for first flips, HL1 for second flips.
 - **Runner:** `tests/run_higher_low_breakout_checkpoint.py`
 - A dated Results section here, and scorecard rows.
+
+## Results (2026-11-29, run as frozen)
+
+All 27 reference checks reproduced, 0 mismatches: A10 against `buystop_mix_result.txt`, and `WF_a_LL` / `WF_a2_LL` against `weekly_flip_exits_result.txt`. Full output: `data/higher_low_breakout_checkpoint_result.txt`.
+
+**Verdict: 0 of 32 primaries pass.** All primary variants failed the bar.
+- No primary beats the Nifty in any period.
+- No primary beats its plain counterpart in both periods.
+- **Weekly primaries:** ALL CAGR between −6.1% and +8.1%.
+- **Daily primaries:** every one loses money, at −3% to −21% a year.
+
+**Why**, with all stocks in W1 as the example:
+- **Stop to cost (`BE`) turns winners into scratches.**
+  - About 57% of weekly a-entries reach the breakout. Almost every breakout then retests below the breakout level (`data/breakout_pullback.txt`), so the cost stop is usually hit.
+  - `HB_W_HS_FM_a_BE_LL`: win rate 21% (plain `PL_LL`: 40%), with 696 of 962 exits at the stop.
+- **Take profit at the breakout (`TP`) caps the wins below the losses.**
+  - Daily `HB_D_HS_FM_a_TP`: 50% winners, but average win +3.0% against average loss −4.2% after costs. The average hold is 3.5 sessions.
+  - Weekly deep-stop `TP`: 66% winners, but +6.0% against −10.2%.
+- **The 2-week / 2-month window costs money on its own.**
+  - Plain daily a-entries with a 10-session window lose 5–13% a year.
+  - Weekly plain `HB_W_HS_FM_a_PL_LL` makes 3.7% / 7.2%, against 17.3% for the same entry with no window in the weekly-flip-exits test (half A W1).
+- **Deep stop (`DS`) is better than the higher-low stop on weekly, but still short of the bar.**
+  - The best variant overall is `HB_W_DS_FM_a_PL_LL`, a plain weekly entry with the deep stop and no checkpoint: ALL 15.2 / 6.6 / 11.3. It is reported only.
+  - Its average risk to the stop is about 28%.
+
+The checkpoint rules lower returns in every judged pair. They do not reduce losses enough to make up for the gains they cut.
