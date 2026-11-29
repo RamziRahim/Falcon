@@ -9,7 +9,7 @@ URL=$(git -C ~/falcon remote get-url origin)
 rm -rf ~/bt
 git clone -q --single-branch -b claude/swing-low-risk "$URL" ~/bt
 cd ~/bt
-git fetch -q origin paper-data
+git fetch -q origin paper-data:refs/remotes/origin/paper-data
 for f in $(git ls-tree --name-only -r origin/paper-data | grep "^data/"); do
   mkdir -p "$(dirname "$f")"; git show "origin/paper-data:$f" > "$f"
 done
