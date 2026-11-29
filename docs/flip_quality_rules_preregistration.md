@@ -112,3 +112,42 @@ A pass means "candidate for paper trading"; IA decides. No re-tuning, no extra v
   - `max_ext`
 - **Runner:** `tests/run_flip_quality_rules.py`
 - A dated Results section here, and scorecard rows.
+
+## Results (2026-11-29, run as frozen)
+
+All 441 reference checks reproduced, 0 mismatches: A10 against `buystop_mix_result.txt`, and all 48 Q0 variants against the earlier weekly and daily flip result files, in every window and sample. Full output: `data/flip_quality_rules_result.txt`.
+
+**Verdict: 0 of 16 primaries pass.** The primary variants fail the bar.
+- **The all-three-rules (`QA`) LL primaries fail mainly on half B in 2019–26.** Their half-B CAGR there is 1.0–4.0%, against the Nifty's 10.03%.
+- **Most also fall below their Q0 counterpart.** For example, `FQ_W_QA_FM_b2_LL` makes 10.7 / 7.7 against Q0 13.8 / 20.2 (W2 / W1).
+
+**Each rule's average effect against Q0**, across all 48 of that rule's variants (pp of CAGR):
+
+| | ALL W2 | ALL W1 | B W2 | B W1 | H0 | Avg risk W1 (Q0) |
+|---|---|---|---|---|---|---|
+| Weekly QD (real downtrend) | +0.0 | +1.8 | +0.0 | +0.5 | −0.4 | 14.9% (14.4) |
+| Weekly QF (fresh flip) | +1.1 | +1.0 | −1.1 | −2.3 | −5.5 | 14.0% (14.4) |
+| Weekly QX (not extended) | −1.4 | −1.5 | −3.6 | −5.8 | −5.0 | 12.8% (14.4) |
+| Weekly QA (all three) | −2.4 | −3.7 | −3.3 | −9.4 | −6.7 | 13.3% (14.4) |
+| Daily QD | −0.2 | +0.3 | +0.6 | +1.2 | −0.1 | 9.2% (8.9) |
+| Daily QF | −0.1 | −0.4 | −0.3 | −1.9 | −1.7 | 8.7% (8.9) |
+| Daily QX | −1.7 | +0.9 | −2.8 | −1.2 | +7.0 | 7.8% (8.9) |
+| Daily QA | −2.6 | +0.3 | −3.9 | −2.9 | +4.9 | 8.0% (8.9) |
+
+**Reading:**
+- The "not extended" rule (QX) hurts. Setups where price ran hard after the flip are disproportionately the winners, so momentum is the edge here, not a flaw.
+- The real-downtrend rule (QD) is roughly neutral to slightly positive.
+- None of the rules reduces the stop distance much.
+
+**Recorded for information only** (not judged; picked after the fact from 224 variants):
+- Five non-primary weekly variants meet all four conditions numerically:
+
+| Variant | ALL H0 / W2 / W1 | Half B W2 / W1 |
+|---|---|---|
+| `FQ_W_QF_N_b_LL` | 24.6 / 18.3 / 18.2 | 16.4 / 13.9 |
+| `FQ_W_QD_N_b_LL` | 27.9 / 17.2 / 13.5 | 15.7 / 10.5 |
+| `FQ_W_QF_FM_a_LL` | 26.0 / 13.3 / 23.7 | 10.0 / 18.2 |
+| `FQ_W_QF_FM_b_LL` | 22.6 / 13.2 / 22.5 | 9.5 / 17.4 |
+| `FQ_W_QD_FM_b_LL` | 28.5 / 12.1 / 20.5 | 9.5 / 18.2 |
+
+- They were not primaries, and choosing the best of many variants after the fact overstates them. Adopting any of them would need its own frozen confirmation test.

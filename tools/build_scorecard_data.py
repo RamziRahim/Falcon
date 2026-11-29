@@ -398,6 +398,20 @@ for _c, _n, _f in (("FM_H3", "Falcon Momentum on a resting buy-stop at the 20-da
     for _s, _p in (("ALL", "all"), ("A", "ha"), ("B", "hb")):
         specs.append((f"{_p}_bs_{_c.lower()}", _n, _f, "Buy-stop at the 20-day high (FM); next open (others)", "As already specified",
                       "As already specified", "As already specified", "As already specified", "buystop_mix_result.txt", f"{_c}@{_s}"))
+# flip quality rules (docs/flip_quality_rules_preregistration.md, frozen 29 Nov 2026)
+_FQR = {"Q0": "as before", "QD": "real downtrend", "QF": "fresh flip", "QX": "not extended", "QA": "all three quality rules"}
+_FQE = {"a": "buy at the first higher low", "b": "breakout after the first flip", "a2": "buy at the second higher low", "b2": "breakout after the second flip"}
+_FQX = {"LL": ("Fixed; sold on a close below the latest swing low", "None"), "STR": ("Trail under each higher swing low", "None"), "R3": ("Fixed", "1:3")}
+for _tf, _tfn in (("W", "Weekly"), ("D", "Daily")):
+    for _q, _qn in _FQR.items():
+        for _fl in ("N", "FM"):
+            for _en, _enn in _FQE.items():
+                for _ex, (_stn, _tg) in _FQX.items():
+                    _c = f"FQ_{_tf}_{_q}_{_fl}_{_en}_{_ex}"
+                    for _s, _p in (("ALL", "all"), ("A", "ha"), ("B", "hb")):
+                        specs.append((f"{_p}_{_c}".lower(), f"{_tfn} flip, {_qn}, {'trend filter' if _fl == 'FM' else 'no filter'}, entry {_en}, exit {_ex}",
+                                      "Structure flip", f"{_tfn} flip ({_qn}); {_enn}", _stn, _tg, "Top-500 universe", "Until an exit",
+                                      "flip_quality_rules_result.txt", f"{_c}@{_s}"))
 # higher-low entries with a breakout checkpoint (docs/higher_low_breakout_checkpoint_preregistration.md, frozen 29 Nov 2026)
 _HBX = {"STR": "trail under higher swing lows", "R2": "1:2", "R3": "1:3", "LL": "close below latest swing low",
         "H2": "half at 1R, rest 1:2", "H3": "half at 1.5R, rest 1:3", "WIN": "held to the window"}
@@ -564,7 +578,7 @@ DOCS = [("swing_risk", "swing_low_risk"), ("s_plus", "s_plus"), ("s_sector_nifty
         ("portfolio_combo", "portfolio_combo"), ("close_entry", "close_entry"), ("retest_depth", "retest_depth"),
         ("range_breakout", "range_breakout"), ("rb_risk_combo", "rb_risk_combo"), ("pullback_result", "pullback"),
         ("mom_reversal", "pullback_diagnostics"), ("falcon_salvage", "falcon_salvage"), ("wick_exit", "wick_exit"),
-        ("halfB", "halfB_confirmation"), ("a_exposure", "a_exposure"), ("a_stop_width", "a_stop_width"), ("a_volrank", "a_volrank"), ("fm_risk_gauge", "fm_risk_gauge"), ("fm_slots", "fm_slots"), ("wyckoff_swing", "wyckoff_swing"), ("ethical_filter_history", "ethical_filter_history"), ("entry_realism", "entry_realism"), ("momentum_weekly_support", "momentum_weekly_support"), ("pullback_two_ways", "pullback_two_ways"), ("weekly_momentum", "weekly_momentum"), ("momentum_sector_exits", "momentum_sector_exits"), ("momentum_tight_stops", "momentum_tight_stops"), ("half_at_1to1", "half_at_1to1"), ("buystop_mix", "buystop_mix"), ("momentum_risk_sizing", "momentum_risk_sizing"), ("fm_conviction_sizing", "fm_conviction_sizing"), ("fm_conviction_slots", "fm_conviction_slots"), ("structure_flip", "structure_flip"), ("higher_low_breakout_checkpoint", "higher_low_breakout_checkpoint"), ("daily_flip_weekly_trend", "daily_flip_weekly_trend"), ("weekly_flip_trend_filter", "weekly_flip_trend_filter"), ("weekly_flip_exits", "weekly_flip_exits"), ("structure_pullback", "structure_pullback"), ("momentum_patterns", "momentum_patterns"), ("falcon_v3_patterns", "falcon_v3_patterns"), ("falcon_v2_risk2", "falcon_v2_risk2"), ("falcon_v2_retest", "falcon_v2_retest"), ("falcon_v2", "falcon_v2"), ("a_stop", "a_stop"), ("a_topn", "a_stop"), ("exit_variants", "exit_variants"),
+        ("halfB", "halfB_confirmation"), ("a_exposure", "a_exposure"), ("a_stop_width", "a_stop_width"), ("a_volrank", "a_volrank"), ("fm_risk_gauge", "fm_risk_gauge"), ("fm_slots", "fm_slots"), ("wyckoff_swing", "wyckoff_swing"), ("ethical_filter_history", "ethical_filter_history"), ("entry_realism", "entry_realism"), ("momentum_weekly_support", "momentum_weekly_support"), ("pullback_two_ways", "pullback_two_ways"), ("weekly_momentum", "weekly_momentum"), ("momentum_sector_exits", "momentum_sector_exits"), ("momentum_tight_stops", "momentum_tight_stops"), ("half_at_1to1", "half_at_1to1"), ("buystop_mix", "buystop_mix"), ("momentum_risk_sizing", "momentum_risk_sizing"), ("fm_conviction_sizing", "fm_conviction_sizing"), ("fm_conviction_slots", "fm_conviction_slots"), ("structure_flip", "structure_flip"), ("flip_quality_rules", "flip_quality_rules"), ("higher_low_breakout_checkpoint", "higher_low_breakout_checkpoint"), ("daily_flip_weekly_trend", "daily_flip_weekly_trend"), ("weekly_flip_trend_filter", "weekly_flip_trend_filter"), ("weekly_flip_exits", "weekly_flip_exits"), ("structure_pullback", "structure_pullback"), ("momentum_patterns", "momentum_patterns"), ("falcon_v3_patterns", "falcon_v3_patterns"), ("falcon_v2_risk2", "falcon_v2_risk2"), ("falcon_v2_retest", "falcon_v2_retest"), ("falcon_v2", "falcon_v2"), ("a_stop", "a_stop"), ("a_topn", "a_stop"), ("exit_variants", "exit_variants"),
         ("fixed_rr", "fixed_rr"), ("final_results", "s_and_f / mean_reversion")]
 for r in rows:
     f = r.get("file", "")
@@ -781,6 +795,15 @@ for _p in ("all", "ha", "hb"):
                         VERDICT[f"{_p}_hb_{_tf}_{_sk}_{_fl}_{_en}_{_r}"] = (
                             "Judged: FAILS (0 of 32 breakout-checkpoint primaries passed; 29 Nov 2026)."
                             if _p == "all" and _r in ("be_ll", "tp") else "Reported for information only; not judged.")
+for _p in ("all", "ha", "hb"):
+    for _tf in ("w", "d"):
+        for _q in ("q0", "qd", "qf", "qx", "qa"):
+            for _fl in ("n", "fm"):
+                for _en in ("a", "b", "a2", "b2"):
+                    for _ex in ("ll", "str", "r3"):
+                        VERDICT[f"{_p}_fq_{_tf}_{_q}_{_fl}_{_en}_{_ex}"] = (
+                            "Judged: FAILS (0 of 16 flip-quality primaries passed; 29 Nov 2026)." if _p == "all" and _q == "qa" and _ex == "ll"
+                            else ("Reference (reproduces earlier flip results)." if _q == "q0" else "Reported for information only; not judged."))
 VERDICT["all_fm_c3"] = "Reference run: first run of this strategy on all stocks (10 Nov 2026)."
 for _t in ("all", "ha", "hb"):
     VERDICT[f"{_t}_wy_wy"] = "Primary variant: FAILED its frozen bar (21 Nov 2026). Not adopted."
