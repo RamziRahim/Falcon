@@ -102,3 +102,38 @@ A pass means "candidate for paper trading"; IA decides. No re-tuning, no extra v
   - Defaults are unchanged, so the weekly and monthly results reproduce exactly.
 - **Runner:** `tests/run_daily_flip_weekly_trend.py`. It runs after nothing else is loading a panel.
 - A dated Results section here, and scorecard rows.
+
+## Results (2026-11-29, run as frozen, on the Oracle server)
+
+The run was restarted on the server after the sandbox reset on 28 Nov interrupted it.
+- `data/pit_v2` was rebuilt from the paper-data seed. `prices_adjusted` matches the reference content fingerprint. `universe_monthly` differs only in the known 2000-07 tie order of ranks 460/461.
+- All 27 reference checks reproduced, 0 mismatches: A10 against `buystop_mix_result.txt`, and `WF_b_LL` / `WF_b2_LL` against `weekly_flip_exits_result.txt`, in every window and sample.
+- Full output: `data/daily_flip_weekly_trend_result.txt`.
+
+**Verdict: 0 of 12 primaries pass.** The primary variants fail the bar. Each cell below is CAGR %. Nifty CAGR: H0 21.19, W2 5.54, W1 10.03.
+
+| Primary | ALL W2 | ALL W1 | B W2 | B W1 | ALL H0 | vs unfiltered W2 / W1 |
+|---|---|---|---|---|---|---|
+| DF_FM_b2_LL_C | 7.90 | 10.16 | 9.04 | 9.86 | 11.60 | 7.90 ≥ 7.42 / 10.16 < 10.22 |
+| DF_FM_b2_LL_B | 6.46 | 12.40 | 7.37 | 7.54 | 9.40 | 6.46 ≥ 5.38 / 12.40 < 12.75 |
+| DF_FM_b_LL_C | 8.95 | 12.74 | 9.64 | 7.69 | 14.26 | pass / pass |
+| DF_FM_b_LL_B | 9.00 | 10.55 | 8.82 | 5.06 | 12.73 | pass / pass |
+| DF_FS_b2_LL_C | 8.49 | 8.73 | 3.82 | 8.67 | 16.87 | pass / fail |
+| DF_FS_b2_LL_B | 6.95 | 8.51 | 2.84 | 6.86 | 18.98 | pass / fail |
+| DF_FS_b_LL_C | 12.30 | 13.23 | 6.08 | 7.65 | 14.37 | pass / pass |
+| DF_FS_b_LL_B | 11.87 | 14.44 | 4.57 | 7.49 | 13.18 | pass / pass |
+| DF_FR_b2_LL_C | 4.76 | 6.90 | 5.66 | 5.77 | 14.17 | fail / fail |
+| DF_FR_b2_LL_B | 3.89 | 6.94 | 4.50 | 5.63 | 11.08 | fail / fail |
+| DF_FR_b_LL_C | 9.83 | 12.03 | 3.75 | 7.55 | 28.05 | pass / pass |
+| DF_FR_b_LL_B | 8.93 | 11.01 | 5.19 | 7.31 | 25.58 | pass / pass |
+
+Every primary fails half B in 2019–26: none beats the Nifty there.
+- Most also fail the Nifty + 3 bar in 2019–26 and the 2001–06 condition.
+- Only the FR primaries beat the Nifty in 2001–06.
+
+**Recorded for information only** (not judged):
+- **Stops are tighter than in the weekly flip, but not tight.** In 2019–26, about half of entries risk under 10% (weekly flip: almost none). Only 3–4% risk under 5%.
+- **The best variants (informational) are the 130-session time exit (T26_C) ones.**
+  - `DF_FR_b_T26_C`: all stocks W2 15.4%, W1 20.4%; half B W2 8.0%, W1 10.1%.
+  - `DF_FM_b2_T26_C`: all stocks W2 18.4%, W1 14.7%; half B 12.7% and 15.8%; but max DD up to −45%.
+  - Neither was a primary, so neither changes the verdict.

@@ -398,6 +398,22 @@ for _c, _n, _f in (("FM_H3", "Falcon Momentum on a resting buy-stop at the 20-da
     for _s, _p in (("ALL", "all"), ("A", "ha"), ("B", "hb")):
         specs.append((f"{_p}_bs_{_c.lower()}", _n, _f, "Buy-stop at the 20-day high (FM); next open (others)", "As already specified",
                       "As already specified", "As already specified", "As already specified", "buystop_mix_result.txt", f"{_c}@{_s}"))
+# daily flip in a weekly uptrend (docs/daily_flip_weekly_trend_preregistration.md, frozen 28 Nov 2026)
+_DFF = {"FS": "weekly swing highs and lows rising", "FR": "top 100 by 12-1 momentum (monthly)", "FM": "weekly close above a rising 10-week average"}
+_DEN = {"a": "at the first daily higher low", "b": "breakout above the first new daily high", "a2": "at the second daily higher low", "b2": "breakout above the second new daily high"}
+for _t, _tn in (("C", "130"), ("B", "26")):
+    _DEX = {"STR": ("Trail under each higher daily low", "None"), "R2": ("Fixed", "1:2"), "R3": ("Fixed", "1:3"),
+            "T26": (f"Fixed; sold after {_tn} sessions", "None"), "LL": ("Fixed; sold on a daily close below the latest swing low", "None"),
+            "H2": ("Fixed; to cost after half at 1R", "Half at 1R, rest 1:2"), "H3": ("Fixed; to cost after half at 1.5R", "Half at 1.5R, rest 1:3")}
+    for _code, _flt in [(f"DU", None)] + [(f"DF_{_f}", _f) for _f in _DFF]:
+        for _en, _enn in _DEN.items():
+            for _ex, (_stn, _tg) in _DEX.items():
+                _c = f"{_code}_{_en}_{_ex}_{_t}"
+                _nm = f"Daily flip{' in a weekly uptrend (' + _flt + ')' if _flt else ', no filter'}, entry {_en}, exit {_ex}, time {_t}"
+                for _s, _p in (("ALL", "all"), ("A", "ha"), ("B", "hb")):
+                    specs.append((f"{_p}_{_c}".lower(), _nm, "Structure flip",
+                                  (f"Weekly uptrend ({_DFF[_flt]}); " if _flt else "") + f"daily downtrend broken; buy {_enn}", _stn, _tg,
+                                  "Top-500 universe", "Until an exit", "daily_flip_weekly_trend_result.txt", f"{_c}@{_s}"))
 # weekly flip trend filter (docs/weekly_flip_trend_filter_preregistration.md, frozen 28 Nov 2026)
 _TFF = {"FS": "monthly swing highs and lows rising", "FR": "top 100 by 12-1 momentum", "FM": "monthly close above a rising 10-month average"}
 for _f, _fn in _TFF.items():
@@ -533,7 +549,7 @@ DOCS = [("swing_risk", "swing_low_risk"), ("s_plus", "s_plus"), ("s_sector_nifty
         ("portfolio_combo", "portfolio_combo"), ("close_entry", "close_entry"), ("retest_depth", "retest_depth"),
         ("range_breakout", "range_breakout"), ("rb_risk_combo", "rb_risk_combo"), ("pullback_result", "pullback"),
         ("mom_reversal", "pullback_diagnostics"), ("falcon_salvage", "falcon_salvage"), ("wick_exit", "wick_exit"),
-        ("halfB", "halfB_confirmation"), ("a_exposure", "a_exposure"), ("a_stop_width", "a_stop_width"), ("a_volrank", "a_volrank"), ("fm_risk_gauge", "fm_risk_gauge"), ("fm_slots", "fm_slots"), ("wyckoff_swing", "wyckoff_swing"), ("ethical_filter_history", "ethical_filter_history"), ("entry_realism", "entry_realism"), ("momentum_weekly_support", "momentum_weekly_support"), ("pullback_two_ways", "pullback_two_ways"), ("weekly_momentum", "weekly_momentum"), ("momentum_sector_exits", "momentum_sector_exits"), ("momentum_tight_stops", "momentum_tight_stops"), ("half_at_1to1", "half_at_1to1"), ("buystop_mix", "buystop_mix"), ("momentum_risk_sizing", "momentum_risk_sizing"), ("fm_conviction_sizing", "fm_conviction_sizing"), ("fm_conviction_slots", "fm_conviction_slots"), ("structure_flip", "structure_flip"), ("weekly_flip_trend_filter", "weekly_flip_trend_filter"), ("weekly_flip_exits", "weekly_flip_exits"), ("structure_pullback", "structure_pullback"), ("momentum_patterns", "momentum_patterns"), ("falcon_v3_patterns", "falcon_v3_patterns"), ("falcon_v2_risk2", "falcon_v2_risk2"), ("falcon_v2_retest", "falcon_v2_retest"), ("falcon_v2", "falcon_v2"), ("a_stop", "a_stop"), ("a_topn", "a_stop"), ("exit_variants", "exit_variants"),
+        ("halfB", "halfB_confirmation"), ("a_exposure", "a_exposure"), ("a_stop_width", "a_stop_width"), ("a_volrank", "a_volrank"), ("fm_risk_gauge", "fm_risk_gauge"), ("fm_slots", "fm_slots"), ("wyckoff_swing", "wyckoff_swing"), ("ethical_filter_history", "ethical_filter_history"), ("entry_realism", "entry_realism"), ("momentum_weekly_support", "momentum_weekly_support"), ("pullback_two_ways", "pullback_two_ways"), ("weekly_momentum", "weekly_momentum"), ("momentum_sector_exits", "momentum_sector_exits"), ("momentum_tight_stops", "momentum_tight_stops"), ("half_at_1to1", "half_at_1to1"), ("buystop_mix", "buystop_mix"), ("momentum_risk_sizing", "momentum_risk_sizing"), ("fm_conviction_sizing", "fm_conviction_sizing"), ("fm_conviction_slots", "fm_conviction_slots"), ("structure_flip", "structure_flip"), ("daily_flip_weekly_trend", "daily_flip_weekly_trend"), ("weekly_flip_trend_filter", "weekly_flip_trend_filter"), ("weekly_flip_exits", "weekly_flip_exits"), ("structure_pullback", "structure_pullback"), ("momentum_patterns", "momentum_patterns"), ("falcon_v3_patterns", "falcon_v3_patterns"), ("falcon_v2_risk2", "falcon_v2_risk2"), ("falcon_v2_retest", "falcon_v2_retest"), ("falcon_v2", "falcon_v2"), ("a_stop", "a_stop"), ("a_topn", "a_stop"), ("exit_variants", "exit_variants"),
         ("fixed_rr", "fixed_rr"), ("final_results", "s_and_f / mean_reversion")]
 for r in rows:
     f = r.get("file", "")
@@ -732,6 +748,15 @@ for _p in ("all", "ha", "hb"):
             for _ex in ("str", "r2", "r3", "t26", "ll", "h2", "h3"):
                 _k = f"{_f}_{_en}_{_ex}"
                 VERDICT[f"{_p}_tf_{_k}"] = _TFV[_k] if (_p == "all" and _k in _TFV) else "Reported for information only; not judged."
+for _p in ("all", "ha", "hb"):
+    for _t in ("c", "b"):
+        for _f in ("du", "df_fs", "df_fr", "df_fm"):
+            for _en in ("a", "b", "a2", "b2"):
+                for _ex in ("str", "r2", "r3", "t26", "ll", "h2", "h3"):
+                    _k = f"{_p}_{_f}_{_en}_{_ex}_{_t}"
+                    VERDICT[_k] = ("Judged: FAILS (0 of 12 daily-flip primaries passed; half B 2019-26 below the Nifty; 29 Nov 2026)."
+                                   if (_p == "all" and _f != "du" and _ex == "ll" and _en in ("b", "b2"))
+                                   else "Reported for information only; not judged.")
 VERDICT["all_fm_c3"] = "Reference run: first run of this strategy on all stocks (10 Nov 2026)."
 for _t in ("all", "ha", "hb"):
     VERDICT[f"{_t}_wy_wy"] = "Primary variant: FAILED its frozen bar (21 Nov 2026). Not adopted."
