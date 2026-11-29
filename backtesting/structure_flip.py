@@ -62,11 +62,14 @@ def swing_lows(panel, tf):
     return out
 
 
-def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
+def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26, min_fall=None, min_step=None, max_flip_bars=None, max_ext=None):
     """second=True (docs/weekly_flip_exits_preregistration.md): after HL1, wait for a close above HH1
     (highest high from the break to HL1's confirmation), then a swing low confirmed after that close
     and above HL1 (HL2); the setup's hl / hh are then HL2 / the highest high from the HH2 close to
-    HL2's confirmation, cancelled on a close below HL2 or after EXPIRY bars."""
+    HL2's confirmation, cancelled on a close below HL2 or after EXPIRY bars.
+    min_fall / min_step / max_flip_bars / max_ext: docs/flip_quality_rules_preregistration.md (None = off).
+    A downtrend whose setup was abandoned by max_flip_bars / max_ext is not re-used."""
+    quality = any(x is not None for x in (min_fall, min_step, max_flip_bars, max_ext))
     k, exp, sigs = K[tf], (expiry if expiry is not None else EXPIRY[tf]), []
     for e, hh, ll, cc, end in _per_entity(panel, tf):
         n = len(cc)
@@ -74,6 +77,11 @@ def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
         sl = {j + k: j for j in _swings(ll, k, False)}
         highs, lows = [], []                                 # confirmed swing bars, in order
         state, brk = None, None
+        spent = set()
+
+        def abandon():
+            spent.add(brk["key"])
+            return None
 
         def emit(b, hl, hhv, fall, deep):
             cancel = None
@@ -88,6 +96,8 @@ def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
         for b in range(n):
             if state == "broken" and cc[b] < brk["L2"]:
                 state = None
+            if state == "broken" and max_flip_bars is not None and b - brk["bar"] > max_flip_bars:
+                state = abandon()
             if state in ("hl1", "hh2") and cc[b] < brk["hl1"]:
                 state = None
             if state == "hl1" and b - brk["hl1_bar"] > hl1_bars:
@@ -100,7 +110,10 @@ def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
                 if state == "broken" and j >= brk["bar"]:
                     if ll[j] > brk["L2"]:
                         hl, hhv = float(ll[j]), float(hh[brk["bar"]:b + 1].max())
-                        if not second:
+                        if (max_flip_bars is not None and b - brk["bar"] > max_flip_bars) or \
+                                (max_ext is not None and hhv > brk["H2"] * (1 + max_ext)):
+                            state = abandon()
+                        elif not second:
                             emit(b, hl, hhv, brk["fall"], brk["L2"])
                             state = None
                         else:
@@ -119,7 +132,13 @@ def find_signals(panel, tf, second=False, expiry=None, hl1_bars=26):
                 l1, l2 = ll[lows[-2]], ll[lows[-1]]
                 if h1 > h2 and l1 > l2 and cc[b] > h2:
                     lowest = float(ll[highs[-2]:b + 1].min())
-                    state, brk = "broken", {"bar": b, "L2": float(l2), "fall": float((h1 - lowest) / h1)}
+                    fall, key = float((h1 - lowest) / h1), (highs[-1], lows[-1])
+                    ok = not quality or (
+                        key not in spent
+                        and (min_fall is None or fall >= min_fall)
+                        and (min_step is None or (h2 <= h1 * (1 - min_step) and l2 <= l1 * (1 - min_step))))
+                    if ok:
+                        state, brk = "broken", {"bar": b, "L2": float(l2), "fall": fall, "H2": float(h2), "key": key}
     return sigs
 
 
