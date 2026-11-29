@@ -1,0 +1,9 @@
+Informational study, all top-500 stocks, breakouts 2001-2026. Counted N sessions after the fill session.
+weekly no filter        b   n  3832 | held  1.8% | r<2  6.2% | r2-5 28.1% | r5+ 59.3% | to_hl  0.9% | stop  3.6%
+weekly no filter        b2  n  1791 | held  1.7% | r<2  5.7% | r2-5 28.3% | r5+ 59.2% | to_hl  0.9% | stop  4.2%
+weekly FM trend filter  b   n  2325 | held  0.9% | r<2  7.0% | r2-5 28.8% | r5+ 58.3% | to_hl  1.1% | stop  3.9%
+weekly FM trend filter  b2  n  1557 | held  1.5% | r<2  5.6% | r2-5 28.2% | r5+ 59.4% | to_hl  1.0% | stop  4.2%
+daily  no filter        b   n 14036 | held  1.8% | r<2  7.7% | r2-5 30.0% | r5+ 40.2% | to_hl  4.0% | stop 16.4%
+daily  no filter        b2  n  5879 | held  1.8% | r<2  7.5% | r2-5 29.0% | r5+ 40.4% | to_hl  3.5% | stop 17.8%
+daily  FM trend filter  b   n  8225 | held  2.1% | r<2  7.5% | r2-5 29.4% | r5+ 40.5% | to_hl  4.0% | stop 16.6%
+daily  FM trend filter  b2  n  5301 | held  1.9% | r<2  7.4% | r2-5 28.7% | r5+ 40.7% | to_hl  3.5% | stop 17.8%
