@@ -1,6 +1,6 @@
 # Entry at Exit (Trader Sasi), daily swing version — pre-registration
 
-**Status: DRAFT — waiting for IA's "freeze"**
+**Status: FROZEN on 2026-12-20 10:36 IST** (by IA, defaults and trendline rules as drafted)
 
 ## Question
 
