@@ -51,7 +51,7 @@ def detect(o, h, l, c, kind):
         sw = set(swing_points(h if kind == "R" else l, kind == "R"))
         if kind == "R":                                   # only range tops: highest high of the prior R_TOP sessions
             sw = {j for j in sw if j >= R_TOP and h[j] >= np.nanmax(h[j - R_TOP:j])}
-        zones = []
+        zones, allz = [], []
         for t in range(n):
             if not np.isfinite(c[t]):
                 continue
@@ -87,6 +87,8 @@ def detect(o, h, l, c, kind):
                         z["armed"] = h[t] >= z["top"] * (1 + ARM)
                     elif z["alive"] and not z["flipped"] and t - z["born"] > LOOK:
                         z["alive"] = False
+            if any(not z["alive"] for z in zones):       # drop dead levels (behaviour unchanged, faster)
+                zones = [z for z in zones if z["alive"]]
             # 3) a newly confirmed swing point
             if j >= 0 and j in sw:
                 if kind == "Z":
@@ -103,11 +105,14 @@ def detect(o, h, l, c, kind):
                         z["armed"] = z["peak"] >= z["top"] * (1 + ARM)
                         z["last"] = j
                         zones.append(z)
+                        allz.append(z)
                 else:
                     if not any(z["alive"] and not z["flipped"] and z["bot"] <= h[j] <= z["top"] * (1 + MAX_H)
                                for z in zones):
-                        zones.append(_new_zone(j, o, h, l, c, True))
-        return out, zones
+                        z = _new_zone(j, o, h, l, c, True)
+                        zones.append(z)
+                        allz.append(z)
+        return out, allz
     # Trendline
     lows = swing_points(l, False)
     line, out, lines = None, [], []
@@ -155,3 +160,132 @@ def detect(o, h, l, c, kind):
                         "armed": pk >= (a + b * t) * (1 + ARM), "end": None}
                 lines.append(line)
     return out, lines
+
+
+# ---------------------------------------------------------------- exits and portfolio (frozen 2026-12-20)
+MAX_DAYS = 65    # time limit: sell at the next open after 65 sessions
+SLOTS = 20
+
+
+def level_at(s_, t):
+    """Loss-exit level on compact day t: zone bottom fixed at entry (Z, R) or the line's value (T)."""
+    if s_["kind"] == "T":
+        a, b = s_["line"]
+        return a + b * t
+    return s_["level"]
+
+
+def trade_exit(o, h, l, c, sw_lows, s_, buf, mode):
+    """Exit of one setup on the stock's own (compact) days: (day, price, reason) or None if the data ends
+    first (the portfolio's delisting rule then applies). sw_lows: sorted swing-low bar indices."""
+    t0, n = s_["idx"], len(c)
+    trail = -np.inf
+    p = int(np.searchsorted(sw_lows, t0 - K + 1))   # swing lows confirmed after the entry day's open
+    for t in range(t0, n):
+        if t > t0:
+            if t - t0 >= MAX_DAYS:
+                return t, o[t], "TIME"
+        if mode == "TGT" and h[t] >= s_["target"]:
+            gap = t > t0 and o[t] > s_["target"]
+            return t, (o[t] if gap else s_["target"]), "TARGET"
+        lvl = level_at(s_, t)
+        if mode == "TRL":
+            while p < len(sw_lows) and sw_lows[p] + K < t:      # confirmed before today
+                if sw_lows[p] >= t0 and l[sw_lows[p]] > max(lvl, trail):
+                    trail = l[sw_lows[p]]
+                p += 1
+            lvl = max(lvl, trail)
+        if c[t] < lvl * (1 - buf):
+            if t + 1 < n:
+                return t + 1, o[t + 1], "CLOSE_BELOW"
+            return None
+    return None
+
+
+def build(panel, kinds=("Z", "R", "T")):
+    """Setups for every stock in the panel, on session indices, with each variant's exit precomputed.
+    Returns {kind: [setup, ...]}; setup has entity, sess (entry session), px, risk, touch, exits{(buf, mode)}."""
+    out = {k: [] for k in kinds}
+    O, H, L, C = (x.to_numpy(float) for x in (panel.open, panel.high, panel.low, panel.close))
+    for j, e in enumerate(panel.close.columns):
+        ok = np.isfinite(O[:, j]) & np.isfinite(H[:, j]) & np.isfinite(L[:, j]) & np.isfinite(C[:, j])
+        idx = np.flatnonzero(ok)
+        if len(idx) < 30:
+            continue
+        o, h, l, c = O[idx, j], H[idx, j], L[idx, j], C[idx, j]
+        sw = np.array(swing_points(l, False), dtype=int)
+        for kind in kinds:
+            sig, _ = detect(o, h, l, c, kind)
+            for s_ in sig:
+                lv = level_at(s_, s_["idx"])
+                ex = {}
+                for buf in (0.0, 0.01, 0.02):
+                    for mode in ("TGT", "TRL"):
+                        r = trade_exit(o, h, l, c, sw, s_, buf, mode)
+                        ex[(buf, mode)] = None if r is None else (int(idx[r[0]]), float(r[1]), r[2])
+                out[kind].append({"entity": e, "sess": int(idx[s_["idx"]]), "px": s_["px"], "level": lv,
+                                  "risk": (s_["px"] - lv) / s_["px"], "touch": s_["touch"], "target": s_["target"],
+                                  "close_back": bool(c[s_["idx"]] >= lv), "exits": ex})
+    return out
+
+
+def run_eae(panel, start, end, setups, buf, mode, max_touch, trend, cost=None, stats=None):
+    """Portfolio per docs/entry_at_exit_preregistration.md. trend: monthly_uptrend(panel, "FM")."""
+    from backtesting.pit_strategies import CostModel, Ledger, _adv, _delisting_exits, _result
+    ledger = Ledger(cost or CostModel())
+    st = stats if stats is not None else {}
+    sessions = panel.sessions
+    by_day = {}
+    for s_ in setups:
+        if s_["touch"] < 2 or (max_touch and s_["touch"] > max_touch):
+            continue
+        by_day.setdefault(s_["sess"], []).append(s_)
+    for i, day in enumerate(sessions):
+        if day < start or day > end:
+            continue
+        _delisting_exits(panel, ledger, i, day)
+        opens, closes = panel.open.iloc[i], panel.close.iloc[i]
+        for e in list(ledger.shares):                       # exits due today (opens and intraday targets)
+            x = ledger.meta[e]["exit"]
+            if x is not None and x[0] == i:
+                ledger.sell(day, e, x[1], _adv(panel, i, e), x[2])
+        todays = by_day.get(i, [])
+        if todays:
+            uni = panel.universe_on(day)
+            cand = []
+            for s_ in todays:
+                e = s_["entity"]
+                if e not in uni or e in ledger.shares:
+                    continue
+                t = trend.get(e)
+                if t is None:
+                    continue
+                ends, up = t
+                k = np.searchsorted(ends, i - 1, side="right") - 1
+                if k < 0 or not up[k]:
+                    continue
+                cand.append(s_)
+            st["signals"] = st.get("signals", 0) + len(cand)
+            cand.sort(key=lambda s_: (s_["risk"], str(s_["entity"])))
+            for s_ in cand:
+                e = s_["entity"]
+                if e in ledger.shares:
+                    continue
+                if len(ledger.shares) >= SLOTS:
+                    st["slot_full_skips"] = st.get("slot_full_skips", 0) + 1
+                    continue
+                eq_now = ledger.cash + sum(ledger.value(x, opens) for x in ledger.shares)
+                x = s_["exits"][(buf, mode)]
+                if ledger.buy(day, e, s_["px"], min(eq_now / SLOTS, ledger.cash * 0.995), _adv(panel, i, e),
+                              {"exit": x, "entry_idx": i}):
+                    st["entries"] = st.get("entries", 0) + 1
+                    st["risk_sum"] = st.get("risk_sum", 0.0) + s_["risk"]
+                    st["close_back"] = st.get("close_back", 0) + s_["close_back"]
+                    st[f"touch_{min(s_['touch'], 5)}"] = st.get(f"touch_{min(s_['touch'], 5)}", 0) + 1
+                    if x is not None:
+                        st["hold_sum"] = st.get("hold_sum", 0) + (x[0] - i)
+                        st["closed"] = st.get("closed", 0) + 1
+                    if x is not None and x[0] == i:              # target reached on the entry day
+                        ledger.sell(day, e, x[1], _adv(panel, i, e), x[2])
+        ledger.mark(day, closes)
+    return _result(ledger)

@@ -159,3 +159,52 @@ The verdict states how many of the two pass. A pass means "candidate for paper t
   - runner `tests/run_entry_at_exit.py`;
   - charts `tools/eae_charts.py`.
 - A dated Results section here, and scorecard rows.
+
+## Results (2026-12-20, run once as frozen)
+
+**Reference.** A10 reproduced `data/buystop_mix_result.txt` exactly on all stocks, half A and half B in H0, W2 and W1 (9 of 9 checks). Full output: `data/entry_at_exit_result.txt`.
+
+Nifty 50 CAGR: H0 21.19%, W2 5.54%, W1 10.03%.
+
+**Verdict: 1 of 2 primaries passes.**
+
+| Primary | ALL H0 | ALL W2 | ALL W1 | B W2 | B W1 | Verdict |
+|---|---|---|---|---|---|---|
+| `EAE_Z_B0_TGT_L4` (support zone) | 115.76 | 22.73 (≥ 8.54) | 20.84 (≥ 13.03) | 15.52 (> 5.54) | 14.57 (> 10.03) | **PASSES** |
+| `EAE_T_B0_TGT_L4` (trendline) | 19.83 | 3.22 | 1.93 | 1.55 | 1.68 | FAILS every condition |
+
+**The support-zone primary (`EAE_Z_B0_TGT_L4`):**
+- **Max drawdown:** −28.5% (H0), −45.1% (W2), −33.8% (W1).
+- **Half A:** H0 90.3, W2 24.9, W1 16.4. Half A is not part of the bar.
+- **Year by year, all stocks:**
+
+| 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (to 30 Oct) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.2 | 164.6 | 335.7 | 83.7 | 134.7 | 101.1 | −39.3 | 138.2 | 56.6 | 3.1 | 61.3 | 1.4 | 38.6 | 8.9 | −5.0 | 41.6 | 13.4 | 49.4 | 43.5 | 11.3 | 43.1 | 25.7 | 3.8 | −12.9 |
+
+  The last two years are weak.
+- **Trade shape:**
+  - about 700–900 trades a year;
+  - average hold 6.6–7.2 sessions;
+  - average risk to the level 0.8–1.05%;
+  - win rate 31–47%;
+  - wins average about +10% and losses about −4 to −5%.
+- **His claims:**
+  - the entry-day close was back above the zone bottom on 79–83% of entries (he says 95%);
+  - 28–41% of trades reached the target (he says about 80%).
+
+  **The method's edge comes from the size of the wins, not from a high hit rate.**
+
+**Reported for information only** (not judged; all stocks, W2 / W1):
+- **Old resistance turned support** (`EAE_R_B0_TGT_L4`): 34.53 / 26.39; half B 26.82 / 18.74.
+- **Zone with a trailing exit** (`EAE_Z_B0_TRL_L4`): 16.53 / 23.66.
+- **Zone with 1% / 2% close buffers:** 20.72 / 18.74 and 18.89 / 19.04.
+- **Zone, any touch:** 26.07 / 21.51.
+- **Every trendline variant is weak.** On average, trendline entries closed back above the line on only 55–60% of entry days.
+
+**Checks made after the run, because H0 115.8% is implausible on its face.** These were diagnostics only; they are not variants and not judged.
+1. **No same-day round trips.** No zone setup hit its target on its entry day; the target is at least 5% above the zone.
+2. **Positive in most years.** Across all 540,302 Z setups with touches 2–4 (before the trend filter and slot limits), the average raw return per setup is +2.1% (up to the exit price, no costs). It is positive in 25 of 27 calendar years, with 2008 at −0.6% and 2018 at −0.2%.
+3. **Fill realism.** The setups whose low only just reached the zone top (within 0.5%) are among the best, at about +3.5%. A limit order may not fill on such a touch. Without them the average is still about +1.65% per setup.
+4. **Gap-downs near the bottom.** Setups with tiny risk (< 0.2%, mostly opens gapping down to near the zone bottom) average +6.6%. The portfolio fills smallest-risk-first, so it leans on them.
+5. **What remains unproven.** Tick-level fill quality at the exact level, and capacity, are not proven by daily bars. Paper trading would test both.
