@@ -1,5 +1,5 @@
 # Falcon Backtest Scorecard
-Every NSE equity buy strategy and variant tested for Falcon, 2008–2026, after Indian trading costs: **3169 rows**. Compiled 10 Nov 2026 from the result files in the Falcon repository (`data/*_result.txt`); each test's frozen rules and full write-up are in `docs/*_preregistration.md`.
+Every NSE equity buy strategy and variant tested for Falcon, 2008–2026, after Indian trading costs: **3193 rows**. Compiled 10 Nov 2026 from the result files in the Falcon repository (`data/*_result.txt`); each test's frozen rules and full write-up are in `docs/*_preregistration.md`.
 ## Bottom line
 - No strategy passed all six checks in both decades.
 - **The one edge that held on every sample of stocks is monthly momentum** (top 20 by 12-month return excluding the last month, rebalanced monthly, 10% stop): about 23–26% a year in 2019–26 and 11–13% in 2008–17, on all stocks, half A and half B, but with worst drops of −33% to −41% (2019–26) and −59% (2008–17), and about −36% in 2018.
@@ -119,7 +119,7 @@ The early mean-reversion (MR) tests used their own six trade-level checks; their
 | 7 | #3 + Nifty filter | only market filter | #3 Momentum breakout | All stocks | Buy-stop at 20-day high | Swing low | 1:3 | Nifty > 50-day avg | 4 weeks | +17.3% | +5.5% | −14.2% | ₹34.8 L | ₹17.0 L | ₹8.6 L | −24.3% | −34.4% | 48.9% | 47.6% | +1.99% | +0.85% | 820 | 895 | 90 | 5/6 | 4/6 | Best #3 version on all stocks; weak on unseen stocks (half B). | — | docs/s_plus_preregistration.md |
 | 8 | #3 + Nifty filter, 1:3 | S3_REF3 | #3 Momentum breakout | Half B | Buy-stop at 20-day high | Swing low | 1:3 | Nifty > 50-day avg | 4 weeks | +6.2% | +0.5% | −12.4% | ₹16.0 L | ₹10.5 L | ₹8.8 L | −33.8% | −48.7% | 45.7% | 47.2% | +1.13% | +0.32% | 676 | 746 | 76 | 2/6 | 2/6 | Not robust on unseen stocks. | Half-B sample (794 unseen stocks): run once, after tuning ended. | docs/halfB_confirmation_preregistration.md |
 
-## All results — sample: All stocks (1108 rows)
+## All results — sample: All stocks (1116 rows)
 
 ### Monthly momentum (78)
 
@@ -1228,7 +1228,7 @@ The early mean-reversion (MR) tests used their own six trade-level checks; their
 | 2001–06 check: Falcon Momentum, clean close | FM_C3@ALL H0 | Out-of-sample check 2001–06 | All stocks | As already specified | As already specified | As already specified | As already specified | As already specified | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2001–06: reported for information only; not judged. | 2001–2006 only (Nifty 21.19% a year, max drop −39.7%; all stocks equally 34.8%): 31.03% a year, max drop -14.19%, 4/6 checks, May–June 2006 drop -13.30%. Half A 15.20%, half B 23.74% a year. | docs/history_2001_2006_preregistration.md |
 | 2001–06 check: v3 patterns | P3@ALL H0 | Out-of-sample check 2001–06 | All stocks | As already specified | As already specified | As already specified | As already specified | As already specified | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 2001–06: reported for information only; not judged. | 2001–2006 only (Nifty 21.19% a year, max drop −39.7%; all stocks equally 34.8%): 11.66% a year, max drop -15.04%, 2/6 checks, May–June 2006 drop -7.17%. Half A 8.49%, half B 7.76% a year. | docs/history_2001_2006_preregistration.md |
 
-## All results — sample: Half A (1054 rows)
+## All results — sample: Half A (1062 rows)
 
 Half-A figures are only comparable with other half-A rows.
 
@@ -2280,7 +2280,7 @@ Half-A figures are only comparable with other half-A rows.
 | Large-cap mean reversion: RSI(2) < 10 dip in an uptrend, sell the bounce (top 100) | LMR@A | Other | Half A | Close after a 1-3 day dip (RSI(2) < 10, above 200-day avg) | None | Close above 5-day avg | None | 10 sessions | −3.3% | −4.8% | −6.0% | ₹7.7 L | ₹6.2 L | ₹9.4 L | −33.3% | −49.3% | 59.8% | 63.1% | −0.10% | −0.16% | 2,122 | 2,409 | 244 | 1/6 | 1/6 | Reported for information only; not judged. | Half-A sample (828 stocks): compare only with other half-A rows. | docs/pullback_two_ways_preregistration.md |
 | Large-cap mean reversion with an 8% stop | LMR_S8@A | Other | Half A | Close after a 1-3 day dip (RSI(2) < 10, above 200-day avg) | Fixed −8% from buy price | Close above 5-day avg | None | 10 sessions | −5.1% | −8.8% | −15.1% | ₹6.7 L | ₹4.0 L | ₹8.5 L | −41.6% | −62.9% | 59.7% | 61.5% | −0.15% | −0.29% | 2,316 | 2,762 | 269 | 1/6 | 1/6 | Reported for information only; not judged. | Half-A sample (828 stocks): compare only with other half-A rows. | docs/pullback_two_ways_preregistration.md |
 
-## All results — sample: Half B (1004 rows)
+## All results — sample: Half B (1012 rows)
 
 ### Monthly momentum (74)
 

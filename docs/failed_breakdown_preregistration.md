@@ -77,3 +77,25 @@ The verdict states how many of the two pass. A pass means "candidate for paper t
 - `data/failed_breakdown_result.txt`
 - runner `tests/run_failed_breakdown.py`
 - a dated Results section here, and scorecard rows.
+
+## Results (2026-12-22, run once as frozen)
+
+**Reference checks:** 18 of 18 match. A10 and `EAE_Z_B0_TGT_L4` reproduce exactly on all stocks, half A and half B in H0, W2 and W1. Full output: `data/failed_breakdown_result.txt`.
+
+Nifty 50 CAGR: H0 21.19%, W2 5.54%, W1 10.03%.
+
+**Verdict: 0 of 2 primaries pass. Both fail every condition.**
+
+| Primary | ALL H0 | ALL W2 | ALL W1 | B W2 | B W1 | Max DD (ALL W1) |
+|---|---|---|---|---|---|---|
+| `FBD_Z_W10_R2` | −30.14 | −22.51 | −9.18 | −12.46 | −6.22 | −64.7 |
+| `FBD_Z_W10_R3` | −21.22 | −21.32 | −5.78 | −12.85 | −4.68 | −58.4 |
+
+**Why it fails:**
+- **Win rates sit right at break-even before costs:**
+  - at 1:2, 34–37% win (break-even is 33%);
+  - at 1:3, 27–30% win (break-even is 25%).
+- **Costs then decide it.** Trades are short: 5–9 sessions on average, 800–1,000 a year.
+- **Risk is wider:** the average risk to the failed low is about 4%, against about 1% for the Entry-at-Exit zone entry.
+- **There is no edge here:** a reclaim after a daily close below the zone behaves like a coin toss sized by the stop.
+- **No variant comes close.** The 6 information variants (old resistance; 5-day window) all lose money in every window.

@@ -44,7 +44,8 @@ def _new_zone(j, o, h, l, c, high):
             "flipped": not high, "born": j, "peak": -np.inf, "lows": [j]}
 
 
-def detect(o, h, l, c, kind):
+def detect(o, h, l, c, kind, all_visits=False):
+    """all_visits=True also reports zone visits that opened below the zone bottom (flag gap_below); default unchanged."""
     n = len(c)
     out = []
     if kind in ("Z", "R"):
@@ -67,9 +68,10 @@ def detect(o, h, l, c, kind):
                     z["touch"] += 1
                     z["armed"] = False
                     z["last"] = t
-                    if o[t] >= z["bot"]:
+                    if o[t] >= z["bot"] or all_visits:
                         out.append({"kind": kind, "idx": t, "px": float(min(o[t], z["top"])), "level": z["bot"],
-                                    "top": z["top"], "touch": z["touch"], "target": z["peak"], "born": z["born"]})
+                                    "top": z["top"], "touch": z["touch"], "target": z["peak"], "born": z["born"],
+                                    "gap_below": bool(o[t] < z["bot"])})
                     z["peak"] = -np.inf
                 elif not z["armed"] and z["touch"] >= 1:
                     if l[t] < z["bot"] and z["top"] / l[t] <= 1 + MAX_H:

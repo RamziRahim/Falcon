@@ -1,0 +1,2779 @@
+Benchmark: NSE NIFTY 50. Data data/pit_v2, no ethical filter. Blocks are CODE@SAMPLE.
+setups ALL: ('Z', 5) 195480, ('Z', 10) 214595, ('R', 5) 45749, ('R', 10) 50092
+
+======================================================================
+A10@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              739
+  win rate after costs         35.5%
+  avg win / avg loss           +37.62% / -11.41%
+  mean net per trade           +5.974%
+  exit mix                     {'STOP': 436, 'REBALANCE': 300, 'DELISTED': 3}
+  stats                        None
+  grew 10 lakh to              67.42 lakh
+  cagr_pct                     37.52
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -38.04
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      1.485
+  monthly_excess_t_nw3         1.7
+  years_beating_nifty          5/6
+  n_closed_positions           752
+  top3_profit_share            0.56
+  avg_gross_exposure_pct       82.8
+  total_return_pct             574.2
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+  reference check A10@ALL H0 vs A10 in data/buystop_mix_result.txt: file (37.52, -38.04) run (37.52, -38.04) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              4313
+  win rate after costs         47.0%
+  avg win / avg loss           +10.27% / -4.69%
+  mean net per trade           +2.337%
+  exit mix                     {'CLOSE_BELOW': 2463, 'TARGET': 1786, 'TIME': 59, 'DELISTED': 5}
+  stats                        None
+  grew 10 lakh to              1001.39 lakh
+  cagr_pct                     115.76
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -28.46
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      5.263
+  monthly_excess_t_nw3         6.45
+  years_beating_nifty          6/6
+  n_closed_positions           4333
+  top3_profit_share            0.08
+  avg_gross_exposure_pct       95.0
+  total_return_pct             9913.9
+  verdict                      EDGE DEMONSTRATED (provisional; next is paper trading)
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [PASS] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@ALL H0 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (115.76, -28.46) run (115.76, -28.46) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              3893
+  win rate after costs         36.3%
+  avg win / avg loss           +7.60% / -6.09%
+  mean net per trade           -1.117%
+  exit mix                     {'STOP': 2386, 'TARGET': 1488, 'TIME': 15, 'DELISTED': 4}
+  stats                        {'signals': 8682, 'entries': 3913, 'slot_full_skips': 3343, 'avg_risk_pct': 4.48, 'avg_hold_sessions': 5.1, 'exits': {'STOP': 2386, 'TARGET': 1488, 'OPEN_AT_END': 20, 'TIME': 15, 'DELISTED': 4}, 'target_hit_pct': 38.0, 'win_pct': 36.3}
+  grew 10 lakh to              1.01 lakh
+  cagr_pct                     -31.75
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -91.63
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -4.633
+  monthly_excess_t_nw3         -6.64
+  years_beating_nifty          0/6
+  n_closed_positions           3913
+  top3_profit_share            inf
+  avg_gross_exposure_pct       66.8
+  total_return_pct             -89.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              3300
+  win rate after costs         29.4%
+  avg win / avg loss           +11.23% / -6.03%
+  mean net per trade           -0.958%
+  exit mix                     {'STOP': 2265, 'TARGET': 994, 'TIME': 38, 'DELISTED': 3}
+  stats                        {'signals': 8672, 'entries': 3319, 'slot_full_skips': 4134, 'avg_risk_pct': 4.33, 'avg_hold_sessions': 7.0, 'exits': {'STOP': 2265, 'TARGET': 994, 'TIME': 38, 'OPEN_AT_END': 19, 'DELISTED': 3}, 'target_hit_pct': 29.9, 'win_pct': 29.4}
+  grew 10 lakh to              2.05 lakh
+  cagr_pct                     -23.27
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -83.54
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -3.581
+  monthly_excess_t_nw3         -4.25
+  years_beating_nifty          0/6
+  n_closed_positions           3319
+  top3_profit_share            inf
+  avg_gross_exposure_pct       76.0
+  total_return_pct             -79.5
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              4005
+  win rate after costs         36.9%
+  avg win / avg loss           +7.78% / -6.13%
+  mean net per trade           -1.003%
+  exit mix                     {'STOP': 2433, 'TARGET': 1551, 'TIME': 17, 'DELISTED': 4}
+  stats                        {'signals': 9274, 'entries': 4025, 'slot_full_skips': 3788, 'avg_risk_pct': 4.54, 'avg_hold_sessions': 5.3, 'exits': {'STOP': 2433, 'TARGET': 1551, 'OPEN_AT_END': 20, 'TIME': 17, 'DELISTED': 4}, 'target_hit_pct': 38.5, 'win_pct': 36.9}
+  grew 10 lakh to              1.17 lakh
+  cagr_pct                     -30.14
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -90.41
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -4.411
+  monthly_excess_t_nw3         -6.75
+  years_beating_nifty          0/6
+  n_closed_positions           4025
+  top3_profit_share            inf
+  avg_gross_exposure_pct       71.3
+  total_return_pct             -88.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              3325
+  win rate after costs         29.7%
+  avg win / avg loss           +11.52% / -6.10%
+  mean net per trade           -0.861%
+  exit mix                     {'STOP': 2270, 'TARGET': 1010, 'TIME': 42, 'DELISTED': 3}
+  stats                        {'signals': 9278, 'entries': 3344, 'slot_full_skips': 4689, 'avg_risk_pct': 4.41, 'avg_hold_sessions': 7.3, 'exits': {'STOP': 2270, 'TARGET': 1010, 'TIME': 42, 'OPEN_AT_END': 19, 'DELISTED': 3}, 'target_hit_pct': 30.2, 'win_pct': 29.7}
+  grew 10 lakh to              2.40 lakh
+  cagr_pct                     -21.22
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -80.76
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -3.352
+  monthly_excess_t_nw3         -4.11
+  years_beating_nifty          0/6
+  n_closed_positions           3344
+  top3_profit_share            inf
+  avg_gross_exposure_pct       79.4
+  total_return_pct             -76.0
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2554
+  win rate after costs         35.2%
+  avg win / avg loss           +9.11% / -6.51%
+  mean net per trade           -1.012%
+  exit mix                     {'STOP': 1614, 'TARGET': 931, 'TIME': 6, 'DELISTED': 3}
+  stats                        {'signals': 4813, 'entries': 2573, 'slot_full_skips': 1011, 'avg_risk_pct': 5.09, 'avg_hold_sessions': 6.0, 'exits': {'STOP': 1614, 'TARGET': 931, 'OPEN_AT_END': 19, 'TIME': 6, 'DELISTED': 3}, 'target_hit_pct': 36.2, 'win_pct': 35.2}
+  grew 10 lakh to              2.49 lakh
+  cagr_pct                     -20.74
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -75.96
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -3.464
+  monthly_excess_t_nw3         -4.42
+  years_beating_nifty          0/6
+  n_closed_positions           2573
+  top3_profit_share            inf
+  avg_gross_exposure_pct       50.6
+  total_return_pct             -75.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2269
+  win rate after costs         28.3%
+  avg win / avg loss           +13.54% / -6.50%
+  mean net per trade           -0.830%
+  exit mix                     {'STOP': 1604, 'TARGET': 641, 'TIME': 20, 'DELISTED': 4}
+  stats                        {'signals': 4787, 'entries': 2289, 'slot_full_skips': 1394, 'avg_risk_pct': 5.02, 'avg_hold_sessions': 7.8, 'exits': {'STOP': 1604, 'TARGET': 641, 'TIME': 20, 'OPEN_AT_END': 20, 'DELISTED': 4}, 'target_hit_pct': 28.0, 'win_pct': 28.3}
+  grew 10 lakh to              3.35 lakh
+  cagr_pct                     -16.71
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -68.38
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.994
+  monthly_excess_t_nw3         -4.05
+  years_beating_nifty          0/6
+  n_closed_positions           2289
+  top3_profit_share            inf
+  avg_gross_exposure_pct       58.1
+  total_return_pct             -66.5
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2648
+  win rate after costs         35.5%
+  avg win / avg loss           +9.26% / -6.60%
+  mean net per trade           -0.962%
+  exit mix                     {'STOP': 1668, 'TARGET': 970, 'TIME': 7, 'DELISTED': 3}
+  stats                        {'signals': 5168, 'entries': 2667, 'slot_full_skips': 1230, 'avg_risk_pct': 5.17, 'avg_hold_sessions': 6.3, 'exits': {'STOP': 1668, 'TARGET': 970, 'OPEN_AT_END': 19, 'TIME': 7, 'DELISTED': 3}, 'target_hit_pct': 36.4, 'win_pct': 35.5}
+  grew 10 lakh to              2.41 lakh
+  cagr_pct                     -21.12
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -76.85
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -3.497
+  monthly_excess_t_nw3         -4.6
+  years_beating_nifty          0/6
+  n_closed_positions           2667
+  top3_profit_share            inf
+  avg_gross_exposure_pct       54.9
+  total_return_pct             -75.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@ALL  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2315
+  win rate after costs         28.4%
+  avg win / avg loss           +13.74% / -6.53%
+  mean net per trade           -0.770%
+  exit mix                     {'STOP': 1633, 'TARGET': 653, 'TIME': 25, 'DELISTED': 4}
+  stats                        {'signals': 5138, 'entries': 2335, 'slot_full_skips': 1687, 'avg_risk_pct': 5.06, 'avg_hold_sessions': 8.2, 'exits': {'STOP': 1633, 'TARGET': 653, 'TIME': 25, 'OPEN_AT_END': 20, 'DELISTED': 4}, 'target_hit_pct': 28.0, 'win_pct': 28.4}
+  grew 10 lakh to              3.62 lakh
+  cagr_pct                     -15.59
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.8
+  max_drawdown_pct             -65.68
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.868
+  monthly_excess_t_nw3         -4.01
+  years_beating_nifty          0/6
+  n_closed_positions           2335
+  top3_profit_share            inf
+  avg_gross_exposure_pct       62.1
+  total_return_pct             -63.8
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+A10@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              1176
+  win rate after costs         32.4%
+  avg win / avg loss           +29.52% / -10.45%
+  mean net per trade           +2.502%
+  exit mix                     {'STOP': 696, 'REBALANCE': 473, 'DELISTED': 7}
+  stats                        None
+  grew 10 lakh to              34.42 lakh
+  cagr_pct                     13.17
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -59.05
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      0.517
+  monthly_excess_t_nw3         0.85
+  years_beating_nifty          5/10
+  n_closed_positions           1192
+  top3_profit_share            0.31
+  avg_gross_exposure_pct       83.8
+  total_return_pct             244.2
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check A10@ALL W2 vs A10 in data/buystop_mix_result.txt: file (13.17, -59.05) run (13.17, -59.05) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              6278
+  win rate after costs         35.4%
+  avg win / avg loss           +9.03% / -3.79%
+  mean net per trade           +0.748%
+  exit mix                     {'CLOSE_BELOW': 4189, 'TARGET': 1977, 'TIME': 109, 'DELISTED': 3}
+  stats                        None
+  grew 10 lakh to              77.45 lakh
+  cagr_pct                     22.73
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -45.06
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      1.085
+  monthly_excess_t_nw3         2.36
+  years_beating_nifty          8/10
+  n_closed_positions           6298
+  top3_profit_share            0.06
+  avg_gross_exposure_pct       91.7
+  total_return_pct             674.5
+  verdict                      EDGE DEMONSTRATED (provisional; next is paper trading)
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [PASS] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@ALL W2 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (22.73, -45.06) run (22.73, -45.06) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              5768
+  win rate after costs         35.5%
+  avg win / avg loss           +7.03% / -5.18%
+  mean net per trade           -0.844%
+  exit mix                     {'STOP': 3668, 'TARGET': 2055, 'TIME': 43, 'DELISTED': 2}
+  stats                        {'signals': 13241, 'entries': 5783, 'slot_full_skips': 5847, 'avg_risk_pct': 4.16, 'avg_hold_sessions': 6.1, 'exits': {'STOP': 3668, 'TARGET': 2055, 'TIME': 43, 'OPEN_AT_END': 15, 'DELISTED': 2}, 'target_hit_pct': 35.5, 'win_pct': 35.5}
+  grew 10 lakh to              0.76 lakh
+  cagr_pct                     -22.74
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -93.13
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -2.601
+  monthly_excess_t_nw3         -4.91
+  years_beating_nifty          0/10
+  n_closed_positions           5783
+  top3_profit_share            inf
+  avg_gross_exposure_pct       71.2
+  total_return_pct             -92.4
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              4780
+  win rate after costs         27.4%
+  avg win / avg loss           +10.20% / -5.06%
+  mean net per trade           -0.883%
+  exit mix                     {'STOP': 3435, 'TARGET': 1259, 'TIME': 84, 'DELISTED': 2}
+  stats                        {'signals': 13199, 'entries': 4797, 'slot_full_skips': 6996, 'avg_risk_pct': 4.07, 'avg_hold_sessions': 8.1, 'exits': {'STOP': 3435, 'TARGET': 1259, 'TIME': 84, 'OPEN_AT_END': 17, 'DELISTED': 2}, 'target_hit_pct': 26.2, 'win_pct': 27.4}
+  grew 10 lakh to              1.04 lakh
+  cagr_pct                     -20.25
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -90.65
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -2.276
+  monthly_excess_t_nw3         -4.05
+  years_beating_nifty          0/10
+  n_closed_positions           4797
+  top3_profit_share            inf
+  avg_gross_exposure_pct       77.8
+  total_return_pct             -89.6
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              5789
+  win rate after costs         35.5%
+  avg win / avg loss           +7.12% / -5.22%
+  mean net per trade           -0.837%
+  exit mix                     {'STOP': 3674, 'TARGET': 2059, 'TIME': 54, 'DELISTED': 2}
+  stats                        {'signals': 14368, 'entries': 5804, 'slot_full_skips': 6934, 'avg_risk_pct': 4.22, 'avg_hold_sessions': 6.4, 'exits': {'STOP': 3674, 'TARGET': 2059, 'TIME': 54, 'OPEN_AT_END': 15, 'DELISTED': 2}, 'target_hit_pct': 35.5, 'win_pct': 35.5}
+  grew 10 lakh to              0.78 lakh
+  cagr_pct                     -22.51
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -92.77
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -2.576
+  monthly_excess_t_nw3         -4.99
+  years_beating_nifty          0/10
+  n_closed_positions           5804
+  top3_profit_share            inf
+  avg_gross_exposure_pct       75.1
+  total_return_pct             -92.2
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              4820
+  win rate after costs         27.3%
+  avg win / avg loss           +10.21% / -5.09%
+  mean net per trade           -0.913%
+  exit mix                     {'STOP': 3465, 'TARGET': 1258, 'TIME': 95, 'DELISTED': 2}
+  stats                        {'signals': 14324, 'entries': 4839, 'slot_full_skips': 8046, 'avg_risk_pct': 4.11, 'avg_hold_sessions': 8.3, 'exits': {'STOP': 3465, 'TARGET': 1258, 'TIME': 95, 'OPEN_AT_END': 19, 'DELISTED': 2}, 'target_hit_pct': 26.0, 'win_pct': 27.3}
+  grew 10 lakh to              0.91 lakh
+  cagr_pct                     -21.32
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -91.55
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -2.398
+  monthly_excess_t_nw3         -4.25
+  years_beating_nifty          0/10
+  n_closed_positions           4839
+  top3_profit_share            inf
+  avg_gross_exposure_pct       80.1
+  total_return_pct             -90.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3538
+  win rate after costs         35.3%
+  avg win / avg loss           +8.42% / -5.63%
+  mean net per trade           -0.671%
+  exit mix                     {'STOP': 2268, 'TARGET': 1229, 'TIME': 40, 'DELISTED': 1}
+  stats                        {'signals': 6316, 'entries': 3554, 'slot_full_skips': 1499, 'avg_risk_pct': 4.76, 'avg_hold_sessions': 7.9, 'exits': {'STOP': 2268, 'TARGET': 1229, 'TIME': 40, 'OPEN_AT_END': 16, 'DELISTED': 1}, 'target_hit_pct': 34.6, 'win_pct': 35.3}
+  grew 10 lakh to              2.77 lakh
+  cagr_pct                     -12.06
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -75.58
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.521
+  monthly_excess_t_nw3         -2.68
+  years_beating_nifty          3/10
+  n_closed_positions           3554
+  top3_profit_share            inf
+  avg_gross_exposure_pct       57.0
+  total_return_pct             -72.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3055
+  win rate after costs         27.8%
+  avg win / avg loss           +12.07% / -5.53%
+  mean net per trade           -0.645%
+  exit mix                     {'STOP': 2181, 'TARGET': 776, 'TIME': 96, 'DELISTED': 2}
+  stats                        {'signals': 6257, 'entries': 3071, 'slot_full_skips': 2086, 'avg_risk_pct': 4.69, 'avg_hold_sessions': 10.6, 'exits': {'STOP': 2181, 'TARGET': 776, 'TIME': 96, 'OPEN_AT_END': 16, 'DELISTED': 2}, 'target_hit_pct': 25.3, 'win_pct': 27.8}
+  grew 10 lakh to              3.38 lakh
+  cagr_pct                     -10.28
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -72.63
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.333
+  monthly_excess_t_nw3         -2.39
+  years_beating_nifty          3/10
+  n_closed_positions           3071
+  top3_profit_share            inf
+  avg_gross_exposure_pct       66.0
+  total_return_pct             -66.2
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3628
+  win rate after costs         35.0%
+  avg win / avg loss           +8.61% / -5.70%
+  mean net per trade           -0.694%
+  exit mix                     {'STOP': 2333, 'TARGET': 1243, 'TIME': 51, 'DELISTED': 1}
+  stats                        {'signals': 6901, 'entries': 3647, 'slot_full_skips': 1958, 'avg_risk_pct': 4.85, 'avg_hold_sessions': 8.5, 'exits': {'STOP': 2333, 'TARGET': 1243, 'TIME': 51, 'OPEN_AT_END': 19, 'DELISTED': 1}, 'target_hit_pct': 34.1, 'win_pct': 35.0}
+  grew 10 lakh to              2.60 lakh
+  cagr_pct                     -12.63
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -76.65
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.566
+  monthly_excess_t_nw3         -2.79
+  years_beating_nifty          3/10
+  n_closed_positions           3647
+  top3_profit_share            inf
+  avg_gross_exposure_pct       62.6
+  total_return_pct             -74.0
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@ALL  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3131
+  win rate after costs         28.1%
+  avg win / avg loss           +12.13% / -5.65%
+  mean net per trade           -0.656%
+  exit mix                     {'STOP': 2230, 'TARGET': 798, 'TIME': 101, 'DELISTED': 2}
+  stats                        {'signals': 6843, 'entries': 3147, 'slot_full_skips': 2561, 'avg_risk_pct': 4.77, 'avg_hold_sessions': 11.0, 'exits': {'STOP': 2230, 'TARGET': 798, 'TIME': 101, 'OPEN_AT_END': 16, 'DELISTED': 2}, 'target_hit_pct': 25.4, 'win_pct': 28.1}
+  grew 10 lakh to              3.17 lakh
+  cagr_pct                     -10.85
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         4.17
+  max_drawdown_pct             -74.18
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.367
+  monthly_excess_t_nw3         -2.44
+  years_beating_nifty          2/10
+  n_closed_positions           3147
+  top3_profit_share            inf
+  avg_gross_exposure_pct       70.0
+  total_return_pct             -68.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+A10@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              975
+  win rate after costs         39.1%
+  avg win / avg loss           +27.60% / -9.73%
+  mean net per trade           +4.858%
+  exit mix                     {'STOP': 506, 'REBALANCE': 469}
+  stats                        None
+  grew 10 lakh to              62.42 lakh
+  cagr_pct                     26.36
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -39.44
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      1.344
+  monthly_excess_t_nw3         1.74
+  years_beating_nifty          4/8
+  n_closed_positions           987
+  top3_profit_share            0.41
+  avg_gross_exposure_pct       85.4
+  total_return_pct             524.2
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check A10@ALL W1 vs A10 in data/buystop_mix_result.txt: file (26.36, -39.44) run (26.36, -39.44) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              5521
+  win rate after costs         31.2%
+  avg win / avg loss           +8.95% / -3.14%
+  mean net per trade           +0.629%
+  exit mix                     {'CLOSE_BELOW': 3919, 'TARGET': 1531, 'TIME': 71}
+  stats                        None
+  grew 10 lakh to              44.02 lakh
+  cagr_pct                     20.84
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -33.79
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      0.835
+  monthly_excess_t_nw3         2.9
+  years_beating_nifty          6/8
+  n_closed_positions           5541
+  top3_profit_share            0.09
+  avg_gross_exposure_pct       95.6
+  total_return_pct             340.2
+  verdict                      EDGE DEMONSTRATED (provisional; next is paper trading)
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [PASS] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@ALL W1 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (20.84, -33.79) run (20.84, -33.79) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              4663
+  win rate after costs         34.2%
+  avg win / avg loss           +7.67% / -4.44%
+  mean net per trade           -0.301%
+  exit mix                     {'STOP': 3057, 'TARGET': 1574, 'TIME': 32}
+  stats                        {'signals': 10898, 'entries': 4683, 'slot_full_skips': 5146, 'avg_risk_pct': 3.97, 'median_sweep_depth_pct_all_setups': 3.33, 'avg_hold_sessions': 6.4, 'exits': {'STOP': 3057, 'TARGET': 1574, 'TIME': 32, 'OPEN_AT_END': 20}, 'target_hit_pct': 33.6, 'win_pct': 34.2}
+  grew 10 lakh to              4.42 lakh
+  cagr_pct                     -9.91
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -63.67
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.626
+  monthly_excess_t_nw3         -3.55
+  years_beating_nifty          1/8
+  n_closed_positions           4683
+  top3_profit_share            inf
+  avg_gross_exposure_pct       76.5
+  total_return_pct             -55.8
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              3850
+  win rate after costs         26.7%
+  avg win / avg loss           +11.14% / -4.35%
+  mean net per trade           -0.222%
+  exit mix                     {'STOP': 2806, 'TARGET': 969, 'TIME': 75}
+  stats                        {'signals': 10893, 'entries': 3870, 'slot_full_skips': 6118, 'avg_risk_pct': 3.88, 'median_sweep_depth_pct_all_setups': 3.33, 'avg_hold_sessions': 8.4, 'exits': {'STOP': 2806, 'TARGET': 969, 'TIME': 75, 'OPEN_AT_END': 20}, 'target_hit_pct': 25.0, 'win_pct': 26.7}
+  grew 10 lakh to              5.66 lakh
+  cagr_pct                     -7.01
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -59.02
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.345
+  monthly_excess_t_nw3         -3.08
+  years_beating_nifty          1/8
+  n_closed_positions           3870
+  top3_profit_share            inf
+  avg_gross_exposure_pct       83.8
+  total_return_pct             -43.4
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              4681
+  win rate after costs         34.4%
+  avg win / avg loss           +7.82% / -4.49%
+  mean net per trade           -0.264%
+  exit mix                     {'STOP': 3060, 'TARGET': 1588, 'TIME': 33}
+  stats                        {'signals': 11959, 'entries': 4701, 'slot_full_skips': 6148, 'avg_risk_pct': 4.03, 'median_sweep_depth_pct_all_setups': 3.57, 'avg_hold_sessions': 6.7, 'exits': {'STOP': 3060, 'TARGET': 1588, 'TIME': 33, 'OPEN_AT_END': 20}, 'target_hit_pct': 33.8, 'win_pct': 34.4}
+  grew 10 lakh to              4.71 lakh
+  cagr_pct                     -9.18
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -64.69
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.564
+  monthly_excess_t_nw3         -3.31
+  years_beating_nifty          2/8
+  n_closed_positions           4701
+  top3_profit_share            inf
+  avg_gross_exposure_pct       80.8
+  total_return_pct             -52.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              3852
+  win rate after costs         26.9%
+  avg win / avg loss           +11.34% / -4.41%
+  mean net per trade           -0.172%
+  exit mix                     {'STOP': 2797, 'TARGET': 975, 'TIME': 80}
+  stats                        {'signals': 11974, 'entries': 3872, 'slot_full_skips': 7168, 'avg_risk_pct': 3.94, 'median_sweep_depth_pct_all_setups': 3.57, 'avg_hold_sessions': 8.7, 'exits': {'STOP': 2797, 'TARGET': 975, 'TIME': 80, 'OPEN_AT_END': 20}, 'target_hit_pct': 25.2, 'win_pct': 26.9}
+  grew 10 lakh to              6.28 lakh
+  cagr_pct                     -5.78
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -58.36
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.239
+  monthly_excess_t_nw3         -2.9
+  years_beating_nifty          1/8
+  n_closed_positions           3872
+  top3_profit_share            inf
+  avg_gross_exposure_pct       86.9
+  total_return_pct             -37.2
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              3098
+  win rate after costs         34.0%
+  avg win / avg loss           +8.87% / -4.97%
+  mean net per trade           -0.265%
+  exit mix                     {'STOP': 2037, 'TARGET': 1039, 'TIME': 21, 'DELISTED': 1}
+  stats                        {'signals': 5389, 'entries': 3118, 'slot_full_skips': 1405, 'avg_risk_pct': 4.54, 'median_sweep_depth_pct_all_setups': 3.38, 'avg_hold_sessions': 7.7, 'exits': {'STOP': 2037, 'TARGET': 1039, 'TIME': 21, 'OPEN_AT_END': 20, 'DELISTED': 1}, 'target_hit_pct': 33.3, 'win_pct': 34.0}
+  grew 10 lakh to              6.09 lakh
+  cagr_pct                     -6.13
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -59.42
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.359
+  monthly_excess_t_nw3         -3.62
+  years_beating_nifty          1/8
+  n_closed_positions           3118
+  top3_profit_share            inf
+  avg_gross_exposure_pct       62.4
+  total_return_pct             -39.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              2673
+  win rate after costs         26.7%
+  avg win / avg loss           +12.42% / -4.90%
+  mean net per trade           -0.275%
+  exit mix                     {'STOP': 1938, 'TARGET': 660, 'TIME': 75}
+  stats                        {'signals': 5320, 'entries': 2693, 'slot_full_skips': 1902, 'avg_risk_pct': 4.47, 'median_sweep_depth_pct_all_setups': 3.38, 'avg_hold_sessions': 10.6, 'exits': {'STOP': 1938, 'TARGET': 660, 'TIME': 75, 'OPEN_AT_END': 20}, 'target_hit_pct': 24.5, 'win_pct': 26.7}
+  grew 10 lakh to              6.53 lakh
+  cagr_pct                     -5.3
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -55.97
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.28
+  monthly_excess_t_nw3         -3.73
+  years_beating_nifty          0/8
+  n_closed_positions           2693
+  top3_profit_share            inf
+  avg_gross_exposure_pct       73.6
+  total_return_pct             -34.7
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              3217
+  win rate after costs         33.9%
+  avg win / avg loss           +8.99% / -5.07%
+  mean net per trade           -0.311%
+  exit mix                     {'STOP': 2116, 'TARGET': 1071, 'TIME': 30}
+  stats                        {'signals': 5969, 'entries': 3237, 'slot_full_skips': 1842, 'avg_risk_pct': 4.64, 'median_sweep_depth_pct_all_setups': 3.6, 'avg_hold_sessions': 8.3, 'exits': {'STOP': 2116, 'TARGET': 1071, 'TIME': 30, 'OPEN_AT_END': 20}, 'target_hit_pct': 33.1, 'win_pct': 33.9}
+  grew 10 lakh to              5.46 lakh
+  cagr_pct                     -7.45
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -60.28
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.459
+  monthly_excess_t_nw3         -3.87
+  years_beating_nifty          1/8
+  n_closed_positions           3237
+  top3_profit_share            inf
+  avg_gross_exposure_pct       69.5
+  total_return_pct             -45.4
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@ALL  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              2706
+  win rate after costs         26.9%
+  avg win / avg loss           +12.64% / -4.96%
+  mean net per trade           -0.221%
+  exit mix                     {'STOP': 1951, 'TARGET': 664, 'TIME': 91}
+  stats                        {'signals': 5900, 'entries': 2726, 'slot_full_skips': 2459, 'avg_risk_pct': 4.55, 'median_sweep_depth_pct_all_setups': 3.6, 'avg_hold_sessions': 11.1, 'exits': {'STOP': 1951, 'TARGET': 664, 'TIME': 91, 'OPEN_AT_END': 20}, 'target_hit_pct': 24.4, 'win_pct': 26.9}
+  grew 10 lakh to              6.82 lakh
+  cagr_pct                     -4.78
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         15.16
+  max_drawdown_pct             -58.6
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.22
+  monthly_excess_t_nw3         -3.51
+  years_beating_nifty          1/8
+  n_closed_positions           2726
+  top3_profit_share            inf
+  avg_gross_exposure_pct       78.3
+  total_return_pct             -31.8
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+setups A: ('Z', 5) 98744, ('Z', 10) 108359, ('R', 5) 23450, ('R', 10) 25712
+
+======================================================================
+A10@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              718
+  win rate after costs         35.7%
+  avg win / avg loss           +34.30% / -11.46%
+  mean net per trade           +4.854%
+  exit mix                     {'STOP': 419, 'REBALANCE': 296, 'DELISTED': 3}
+  stats                        None
+  grew 10 lakh to              36.06 lakh
+  cagr_pct                     23.87
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -42.72
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      0.494
+  monthly_excess_t_nw3         0.64
+  years_beating_nifty          4/6
+  n_closed_positions           733
+  top3_profit_share            0.23
+  avg_gross_exposure_pct       83.4
+  total_return_pct             260.6
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check A10@A H0 vs A10 in data/buystop_mix_result.txt: file (23.87, -42.72) run (23.87, -42.72) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              3839
+  win rate after costs         47.0%
+  avg win / avg loss           +9.96% / -4.61%
+  mean net per trade           +2.230%
+  exit mix                     {'CLOSE_BELOW': 2179, 'TARGET': 1587, 'TIME': 65, 'DELISTED': 8}
+  stats                        None
+  grew 10 lakh to              471.32 lakh
+  cagr_pct                     90.25
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -28.18
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      4.103
+  monthly_excess_t_nw3         4.89
+  years_beating_nifty          6/6
+  n_closed_positions           3858
+  top3_profit_share            0.09
+  avg_gross_exposure_pct       87.9
+  total_return_pct             4613.2
+  verdict                      EDGE DEMONSTRATED (provisional; next is paper trading)
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [PASS] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@A H0 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (90.25, -28.18) run (90.25, -28.18) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2523
+  win rate after costs         36.8%
+  avg win / avg loss           +8.43% / -6.49%
+  mean net per trade           -0.998%
+  exit mix                     {'STOP': 1532, 'TARGET': 979, 'TIME': 9, 'DELISTED': 3}
+  stats                        {'signals': 4436, 'entries': 2540, 'slot_full_skips': 891, 'avg_risk_pct': 4.88, 'avg_hold_sessions': 5.8, 'exits': {'STOP': 1532, 'TARGET': 979, 'OPEN_AT_END': 17, 'TIME': 9, 'DELISTED': 3}, 'target_hit_pct': 38.5, 'win_pct': 36.8}
+  grew 10 lakh to              2.48 lakh
+  cagr_pct                     -20.77
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -78.47
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -3.505
+  monthly_excess_t_nw3         -4.74
+  years_beating_nifty          0/6
+  n_closed_positions           2540
+  top3_profit_share            inf
+  avg_gross_exposure_pct       49.5
+  total_return_pct             -75.2
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2276
+  win rate after costs         29.7%
+  avg win / avg loss           +12.11% / -6.52%
+  mean net per trade           -0.982%
+  exit mix                     {'STOP': 1561, 'TARGET': 681, 'TIME': 30, 'DELISTED': 4}
+  stats                        {'signals': 4406, 'entries': 2296, 'slot_full_skips': 1175, 'avg_risk_pct': 4.84, 'avg_hold_sessions': 7.8, 'exits': {'STOP': 1561, 'TARGET': 681, 'TIME': 30, 'OPEN_AT_END': 20, 'DELISTED': 4}, 'target_hit_pct': 29.7, 'win_pct': 29.7}
+  grew 10 lakh to              2.91 lakh
+  cagr_pct                     -18.62
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -76.01
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -3.25
+  monthly_excess_t_nw3         -4.72
+  years_beating_nifty          0/6
+  n_closed_positions           2296
+  top3_profit_share            inf
+  avg_gross_exposure_pct       59.6
+  total_return_pct             -70.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2601
+  win rate after costs         37.0%
+  avg win / avg loss           +8.67% / -6.56%
+  mean net per trade           -0.930%
+  exit mix                     {'STOP': 1576, 'TARGET': 1012, 'TIME': 10, 'DELISTED': 3}
+  stats                        {'signals': 4727, 'entries': 2619, 'slot_full_skips': 1048, 'avg_risk_pct': 4.97, 'avg_hold_sessions': 6.1, 'exits': {'STOP': 1576, 'TARGET': 1012, 'OPEN_AT_END': 18, 'TIME': 10, 'DELISTED': 3}, 'target_hit_pct': 38.6, 'win_pct': 37.0}
+  grew 10 lakh to              2.61 lakh
+  cagr_pct                     -20.1
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -77.81
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -3.423
+  monthly_excess_t_nw3         -4.75
+  years_beating_nifty          0/6
+  n_closed_positions           2619
+  top3_profit_share            inf
+  avg_gross_exposure_pct       53.0
+  total_return_pct             -73.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2344
+  win rate after costs         29.8%
+  avg win / avg loss           +12.35% / -6.56%
+  mean net per trade           -0.930%
+  exit mix                     {'STOP': 1609, 'TARGET': 700, 'TIME': 31, 'DELISTED': 4}
+  stats                        {'signals': 4702, 'entries': 2364, 'slot_full_skips': 1365, 'avg_risk_pct': 4.88, 'avg_hold_sessions': 8.1, 'exits': {'STOP': 1609, 'TARGET': 700, 'TIME': 31, 'OPEN_AT_END': 20, 'DELISTED': 4}, 'target_hit_pct': 29.6, 'win_pct': 29.8}
+  grew 10 lakh to              2.92 lakh
+  cagr_pct                     -18.58
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -76.61
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -3.231
+  monthly_excess_t_nw3         -4.83
+  years_beating_nifty          0/6
+  n_closed_positions           2364
+  top3_profit_share            inf
+  avg_gross_exposure_pct       63.3
+  total_return_pct             -70.8
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              1505
+  win rate after costs         36.2%
+  avg win / avg loss           +9.66% / -6.71%
+  mean net per trade           -0.779%
+  exit mix                     {'STOP': 931, 'TARGET': 571, 'DELISTED': 2, 'TIME': 1}
+  stats                        {'signals': 2461, 'entries': 1525, 'slot_full_skips': 112, 'avg_risk_pct': 5.33, 'avg_hold_sessions': 6.8, 'exits': {'STOP': 931, 'TARGET': 571, 'OPEN_AT_END': 20, 'DELISTED': 2, 'TIME': 1}, 'target_hit_pct': 37.4, 'win_pct': 36.2}
+  grew 10 lakh to              5.31 lakh
+  cagr_pct                     -10.03
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -49.56
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.553
+  monthly_excess_t_nw3         -3.09
+  years_beating_nifty          1/6
+  n_closed_positions           1525
+  top3_profit_share            inf
+  avg_gross_exposure_pct       32.8
+  total_return_pct             -46.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              1396
+  win rate after costs         31.0%
+  avg win / avg loss           +14.08% / -6.80%
+  mean net per trade           -0.323%
+  exit mix                     {'STOP': 950, 'TARGET': 425, 'TIME': 18, 'DELISTED': 3}
+  stats                        {'signals': 2438, 'entries': 1416, 'slot_full_skips': 242, 'avg_risk_pct': 5.31, 'avg_hold_sessions': 9.3, 'exits': {'STOP': 950, 'TARGET': 425, 'OPEN_AT_END': 20, 'TIME': 18, 'DELISTED': 3}, 'target_hit_pct': 30.0, 'win_pct': 31.0}
+  grew 10 lakh to              7.18 lakh
+  cagr_pct                     -5.38
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -33.59
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.09
+  monthly_excess_t_nw3         -2.75
+  years_beating_nifty          1/6
+  n_closed_positions           1416
+  top3_profit_share            inf
+  avg_gross_exposure_pct       41.6
+  total_return_pct             -28.2
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              1604
+  win rate after costs         36.9%
+  avg win / avg loss           +9.87% / -6.77%
+  mean net per trade           -0.628%
+  exit mix                     {'STOP': 982, 'TARGET': 618, 'DELISTED': 2, 'TIME': 2}
+  stats                        {'signals': 2657, 'entries': 1624, 'slot_full_skips': 154, 'avg_risk_pct': 5.41, 'avg_hold_sessions': 7.2, 'exits': {'STOP': 982, 'TARGET': 618, 'OPEN_AT_END': 20, 'DELISTED': 2, 'TIME': 2}, 'target_hit_pct': 38.1, 'win_pct': 36.9}
+  grew 10 lakh to              5.70 lakh
+  cagr_pct                     -8.96
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -45.86
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.442
+  monthly_excess_t_nw3         -3.09
+  years_beating_nifty          1/6
+  n_closed_positions           1624
+  top3_profit_share            inf
+  avg_gross_exposure_pct       37.0
+  total_return_pct             -43.0
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@A  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              1469
+  win rate after costs         32.1%
+  avg win / avg loss           +14.38% / -6.85%
+  mean net per trade           -0.029%
+  exit mix                     {'STOP': 983, 'TARGET': 461, 'TIME': 22, 'DELISTED': 3}
+  stats                        {'signals': 2633, 'entries': 1489, 'slot_full_skips': 331, 'avg_risk_pct': 5.38, 'avg_hold_sessions': 9.6, 'exits': {'STOP': 983, 'TARGET': 461, 'TIME': 22, 'OPEN_AT_END': 20, 'DELISTED': 3}, 'target_hit_pct': 31.0, 'win_pct': 32.1}
+  grew 10 lakh to              8.69 lakh
+  cagr_pct                     -2.32
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         35.06
+  max_drawdown_pct             -23.07
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -1.813
+  monthly_excess_t_nw3         -2.48
+  years_beating_nifty          1/6
+  n_closed_positions           1489
+  top3_profit_share            inf
+  avg_gross_exposure_pct       45.3
+  total_return_pct             -13.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+A10@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              1103
+  win rate after costs         32.4%
+  avg win / avg loss           +30.92% / -10.57%
+  mean net per trade           +2.857%
+  exit mix                     {'STOP': 667, 'REBALANCE': 433, 'DELISTED': 3}
+  stats                        None
+  grew 10 lakh to              29.09 lakh
+  cagr_pct                     11.28
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -58.9
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      0.356
+  monthly_excess_t_nw3         0.72
+  years_beating_nifty          5/10
+  n_closed_positions           1119
+  top3_profit_share            0.37
+  avg_gross_exposure_pct       84.5
+  total_return_pct             190.9
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check A10@A W2 vs A10 in data/buystop_mix_result.txt: file (11.28, -58.9) run (11.28, -58.9) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              5522
+  win rate after costs         36.1%
+  avg win / avg loss           +9.46% / -3.94%
+  mean net per trade           +0.906%
+  exit mix                     {'CLOSE_BELOW': 3629, 'TARGET': 1797, 'TIME': 94, 'DELISTED': 2}
+  stats                        None
+  grew 10 lakh to              92.27 lakh
+  cagr_pct                     24.9
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -34.95
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      1.107
+  monthly_excess_t_nw3         2.19
+  years_beating_nifty          9/10
+  n_closed_positions           5542
+  top3_profit_share            0.06
+  avg_gross_exposure_pct       85.4
+  total_return_pct             822.7
+  verdict                      EDGE DEMONSTRATED (provisional; next is paper trading)
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [PASS] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@A W2 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (24.9, -34.95) run (24.9, -34.95) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3750
+  win rate after costs         37.1%
+  avg win / avg loss           +7.91% / -5.62%
+  mean net per trade           -0.590%
+  exit mix                     {'STOP': 2322, 'TARGET': 1387, 'TIME': 40, 'DELISTED': 1}
+  stats                        {'signals': 6613, 'entries': 3763, 'slot_full_skips': 1683, 'avg_risk_pct': 4.59, 'avg_hold_sessions': 7.5, 'exits': {'STOP': 2322, 'TARGET': 1387, 'TIME': 40, 'OPEN_AT_END': 13, 'DELISTED': 1}, 'target_hit_pct': 36.9, 'win_pct': 37.1}
+  grew 10 lakh to              2.94 lakh
+  cagr_pct                     -11.53
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -75.55
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.597
+  monthly_excess_t_nw3         -2.84
+  years_beating_nifty          2/10
+  n_closed_positions           3763
+  top3_profit_share            inf
+  avg_gross_exposure_pct       56.9
+  total_return_pct             -70.6
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3302
+  win rate after costs         28.9%
+  avg win / avg loss           +11.31% / -5.51%
+  mean net per trade           -0.659%
+  exit mix                     {'STOP': 2327, 'TARGET': 890, 'TIME': 84, 'DELISTED': 1}
+  stats                        {'signals': 6563, 'entries': 3318, 'slot_full_skips': 2195, 'avg_risk_pct': 4.51, 'avg_hold_sessions': 9.9, 'exits': {'STOP': 2327, 'TARGET': 890, 'TIME': 84, 'OPEN_AT_END': 16, 'DELISTED': 1}, 'target_hit_pct': 26.8, 'win_pct': 28.9}
+  grew 10 lakh to              2.93 lakh
+  cagr_pct                     -11.55
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -74.21
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.58
+  monthly_excess_t_nw3         -2.78
+  years_beating_nifty          2/10
+  n_closed_positions           3318
+  top3_profit_share            inf
+  avg_gross_exposure_pct       66.4
+  total_return_pct             -70.7
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3894
+  win rate after costs         36.7%
+  avg win / avg loss           +7.99% / -5.70%
+  mean net per trade           -0.671%
+  exit mix                     {'STOP': 2428, 'TARGET': 1422, 'TIME': 43, 'DELISTED': 1}
+  stats                        {'signals': 7177, 'entries': 3908, 'slot_full_skips': 2051, 'avg_risk_pct': 4.65, 'avg_hold_sessions': 7.8, 'exits': {'STOP': 2428, 'TARGET': 1422, 'TIME': 43, 'OPEN_AT_END': 14, 'DELISTED': 1}, 'target_hit_pct': 36.4, 'win_pct': 36.7}
+  grew 10 lakh to              2.44 lakh
+  cagr_pct                     -13.16
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -78.8
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.74
+  monthly_excess_t_nw3         -3.12
+  years_beating_nifty          2/10
+  n_closed_positions           3908
+  top3_profit_share            inf
+  avg_gross_exposure_pct       61.8
+  total_return_pct             -75.6
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3358
+  win rate after costs         28.8%
+  avg win / avg loss           +11.46% / -5.56%
+  mean net per trade           -0.654%
+  exit mix                     {'STOP': 2367, 'TARGET': 900, 'TIME': 90, 'DELISTED': 1}
+  stats                        {'signals': 7117, 'entries': 3375, 'slot_full_skips': 2674, 'avg_risk_pct': 4.56, 'avg_hold_sessions': 10.2, 'exits': {'STOP': 2367, 'TARGET': 900, 'TIME': 90, 'OPEN_AT_END': 17, 'DELISTED': 1}, 'target_hit_pct': 26.7, 'win_pct': 28.8}
+  grew 10 lakh to              2.93 lakh
+  cagr_pct                     -11.57
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -74.97
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.567
+  monthly_excess_t_nw3         -2.72
+  years_beating_nifty          2/10
+  n_closed_positions           3375
+  top3_profit_share            inf
+  avg_gross_exposure_pct       69.4
+  total_return_pct             -70.7
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              2098
+  win rate after costs         36.1%
+  avg win / avg loss           +9.05% / -5.97%
+  mean net per trade           -0.546%
+  exit mix                     {'STOP': 1322, 'TARGET': 736, 'TIME': 40}
+  stats                        {'signals': 3094, 'entries': 2106, 'slot_full_skips': 225, 'avg_risk_pct': 5.09, 'avg_hold_sessions': 9.1, 'exits': {'STOP': 1322, 'TARGET': 736, 'TIME': 40, 'OPEN_AT_END': 8}, 'target_hit_pct': 34.9, 'win_pct': 36.1}
+  grew 10 lakh to              5.36 lakh
+  cagr_pct                     -6.05
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -54.47
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.112
+  monthly_excess_t_nw3         -1.93
+  years_beating_nifty          3/10
+  n_closed_positions           2106
+  top3_profit_share            inf
+  avg_gross_exposure_pct       39.0
+  total_return_pct             -46.4
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              1913
+  win rate after costs         29.3%
+  avg win / avg loss           +12.77% / -5.92%
+  mean net per trade           -0.450%
+  exit mix                     {'STOP': 1335, 'TARGET': 495, 'TIME': 82, 'DELISTED': 1}
+  stats                        {'signals': 3045, 'entries': 1924, 'slot_full_skips': 423, 'avg_risk_pct': 5.06, 'avg_hold_sessions': 12.4, 'exits': {'STOP': 1335, 'TARGET': 495, 'TIME': 82, 'OPEN_AT_END': 11, 'DELISTED': 1}, 'target_hit_pct': 25.7, 'win_pct': 29.3}
+  grew 10 lakh to              5.89 lakh
+  cagr_pct                     -5.16
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -53.27
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.001
+  monthly_excess_t_nw3         -1.76
+  years_beating_nifty          2/10
+  n_closed_positions           1924
+  top3_profit_share            inf
+  avg_gross_exposure_pct       48.8
+  total_return_pct             -41.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              2205
+  win rate after costs         35.8%
+  avg win / avg loss           +9.15% / -6.09%
+  mean net per trade           -0.633%
+  exit mix                     {'STOP': 1394, 'TARGET': 760, 'TIME': 51}
+  stats                        {'signals': 3393, 'entries': 2214, 'slot_full_skips': 375, 'avg_risk_pct': 5.2, 'avg_hold_sessions': 9.9, 'exits': {'STOP': 1394, 'TARGET': 760, 'TIME': 51, 'OPEN_AT_END': 9}, 'target_hit_pct': 34.3, 'win_pct': 35.8}
+  grew 10 lakh to              4.69 lakh
+  cagr_pct                     -7.3
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -59.96
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.214
+  monthly_excess_t_nw3         -2.11
+  years_beating_nifty          3/10
+  n_closed_positions           2214
+  top3_profit_share            inf
+  avg_gross_exposure_pct       44.4
+  total_return_pct             -53.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@A  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              1994
+  win rate after costs         29.0%
+  avg win / avg loss           +12.85% / -5.97%
+  mean net per trade           -0.515%
+  exit mix                     {'STOP': 1393, 'TARGET': 502, 'TIME': 98, 'DELISTED': 1}
+  stats                        {'signals': 3339, 'entries': 2006, 'slot_full_skips': 615, 'avg_risk_pct': 5.14, 'avg_hold_sessions': 13.1, 'exits': {'STOP': 1393, 'TARGET': 502, 'TIME': 98, 'OPEN_AT_END': 12, 'DELISTED': 1}, 'target_hit_pct': 25.0, 'win_pct': 29.0}
+  grew 10 lakh to              5.49 lakh
+  cagr_pct                     -5.83
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         3.22
+  max_drawdown_pct             -55.6
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.06
+  monthly_excess_t_nw3         -1.87
+  years_beating_nifty          2/10
+  n_closed_positions           2006
+  top3_profit_share            inf
+  avg_gross_exposure_pct       53.5
+  total_return_pct             -45.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+A10@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              850
+  win rate after costs         40.2%
+  avg win / avg loss           +28.60% / -9.54%
+  mean net per trade           +5.808%
+  exit mix                     {'REBALANCE': 429, 'STOP': 421}
+  stats                        None
+  grew 10 lakh to              60.78 lakh
+  cagr_pct                     25.93
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -32.51
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      1.256
+  monthly_excess_t_nw3         2.11
+  years_beating_nifty          5/8
+  n_closed_positions           864
+  top3_profit_share            0.22
+  avg_gross_exposure_pct       87.6
+  total_return_pct             507.8
+  verdict                      EDGE DEMONSTRATED (provisional; next is paper trading)
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [PASS] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check A10@A W1 vs A10 in data/buystop_mix_result.txt: file (25.93, -32.51) run (25.93, -32.51) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              4873
+  win rate after costs         31.6%
+  avg win / avg loss           +9.05% / -3.36%
+  mean net per trade           +0.558%
+  exit mix                     {'CLOSE_BELOW': 3423, 'TARGET': 1391, 'TIME': 59}
+  stats                        None
+  grew 10 lakh to              32.80 lakh
+  cagr_pct                     16.39
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -35.96
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      0.495
+  monthly_excess_t_nw3         1.52
+  years_beating_nifty          5/8
+  n_closed_positions           4893
+  top3_profit_share            0.08
+  avg_gross_exposure_pct       89.8
+  total_return_pct             228.0
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@A W1 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (16.39, -35.96) run (16.39, -35.96) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              3194
+  win rate after costs         35.4%
+  avg win / avg loss           +8.38% / -4.72%
+  mean net per trade           -0.080%
+  exit mix                     {'STOP': 2051, 'TARGET': 1112, 'TIME': 31}
+  stats                        {'signals': 5650, 'entries': 3213, 'slot_full_skips': 1641, 'avg_risk_pct': 4.3, 'avg_hold_sessions': 7.5, 'exits': {'STOP': 2051, 'TARGET': 1112, 'TIME': 31, 'OPEN_AT_END': 19}, 'target_hit_pct': 34.6, 'win_pct': 35.4}
+  grew 10 lakh to              8.08 lakh
+  cagr_pct                     -2.69
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -44.09
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.059
+  monthly_excess_t_nw3         -2.66
+  years_beating_nifty          2/8
+  n_closed_positions           3213
+  top3_profit_share            inf
+  avg_gross_exposure_pct       62.2
+  total_return_pct             -19.2
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              2797
+  win rate after costs         28.4%
+  avg win / avg loss           +12.11% / -4.65%
+  mean net per trade           +0.106%
+  exit mix                     {'STOP': 1989, 'TARGET': 745, 'TIME': 63}
+  stats                        {'signals': 5612, 'entries': 2816, 'slot_full_skips': 2072, 'avg_risk_pct': 4.2, 'avg_hold_sessions': 9.9, 'exits': {'STOP': 1989, 'TARGET': 745, 'TIME': 63, 'OPEN_AT_END': 19}, 'target_hit_pct': 26.5, 'win_pct': 28.4}
+  grew 10 lakh to              10.32 lakh
+  cagr_pct                     0.4
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -40.65
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -0.78
+  monthly_excess_t_nw3         -1.93
+  years_beating_nifty          2/8
+  n_closed_positions           2816
+  top3_profit_share            2.02
+  avg_gross_exposure_pct       72.1
+  total_return_pct             3.2
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              3282
+  win rate after costs         35.7%
+  avg win / avg loss           +8.60% / -4.78%
+  mean net per trade           -0.001%
+  exit mix                     {'STOP': 2099, 'TARGET': 1152, 'TIME': 31}
+  stats                        {'signals': 6156, 'entries': 3302, 'slot_full_skips': 2026, 'avg_risk_pct': 4.38, 'avg_hold_sessions': 7.9, 'exits': {'STOP': 2099, 'TARGET': 1152, 'TIME': 31, 'OPEN_AT_END': 20}, 'target_hit_pct': 34.9, 'win_pct': 35.7}
+  grew 10 lakh to              9.29 lakh
+  cagr_pct                     -0.93
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -43.33
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -0.902
+  monthly_excess_t_nw3         -2.26
+  years_beating_nifty          2/8
+  n_closed_positions           3302
+  top3_profit_share            inf
+  avg_gross_exposure_pct       66.9
+  total_return_pct             -7.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              2851
+  win rate after costs         28.3%
+  avg win / avg loss           +12.43% / -4.72%
+  mean net per trade           +0.140%
+  exit mix                     {'STOP': 2027, 'TARGET': 755, 'TIME': 69}
+  stats                        {'signals': 6122, 'entries': 2871, 'slot_full_skips': 2498, 'avg_risk_pct': 4.29, 'avg_hold_sessions': 10.3, 'exits': {'STOP': 2027, 'TARGET': 755, 'TIME': 69, 'OPEN_AT_END': 20}, 'target_hit_pct': 26.3, 'win_pct': 28.3}
+  grew 10 lakh to              10.83 lakh
+  cagr_pct                     1.03
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -42.13
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -0.719
+  monthly_excess_t_nw3         -1.89
+  years_beating_nifty          2/8
+  n_closed_positions           2871
+  top3_profit_share            0.83
+  avg_gross_exposure_pct       75.9
+  total_return_pct             8.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              1975
+  win rate after costs         34.8%
+  avg win / avg loss           +9.63% / -5.27%
+  mean net per trade           -0.080%
+  exit mix                     {'STOP': 1281, 'TARGET': 681, 'TIME': 13}
+  stats                        {'signals': 2843, 'entries': 1995, 'slot_full_skips': 286, 'avg_risk_pct': 4.88, 'avg_hold_sessions': 8.7, 'exits': {'STOP': 1281, 'TARGET': 681, 'OPEN_AT_END': 20, 'TIME': 13}, 'target_hit_pct': 34.1, 'win_pct': 34.8}
+  grew 10 lakh to              8.74 lakh
+  cagr_pct                     -1.71
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -44.56
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.031
+  monthly_excess_t_nw3         -2.8
+  years_beating_nifty          1/8
+  n_closed_positions           1995
+  top3_profit_share            inf
+  avg_gross_exposure_pct       45.0
+  total_return_pct             -12.6
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              1800
+  win rate after costs         27.7%
+  avg win / avg loss           +13.57% / -5.20%
+  mean net per trade           -0.009%
+  exit mix                     {'STOP': 1286, 'TARGET': 455, 'TIME': 59}
+  stats                        {'signals': 2786, 'entries': 1820, 'slot_full_skips': 468, 'avg_risk_pct': 4.82, 'avg_hold_sessions': 12.2, 'exits': {'STOP': 1286, 'TARGET': 455, 'TIME': 59, 'OPEN_AT_END': 20}, 'target_hit_pct': 25.0, 'win_pct': 27.7}
+  grew 10 lakh to              9.19 lakh
+  cagr_pct                     -1.07
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -48.56
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -0.96
+  monthly_excess_t_nw3         -2.63
+  years_beating_nifty          0/8
+  n_closed_positions           1820
+  top3_profit_share            inf
+  avg_gross_exposure_pct       57.9
+  total_return_pct             -8.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              2113
+  win rate after costs         35.3%
+  avg win / avg loss           +9.87% / -5.36%
+  mean net per trade           +0.013%
+  exit mix                     {'STOP': 1361, 'TARGET': 734, 'TIME': 18}
+  stats                        {'signals': 3141, 'entries': 2133, 'slot_full_skips': 395, 'avg_risk_pct': 4.99, 'avg_hold_sessions': 9.3, 'exits': {'STOP': 1361, 'TARGET': 734, 'OPEN_AT_END': 20, 'TIME': 18}, 'target_hit_pct': 34.4, 'win_pct': 35.3}
+  grew 10 lakh to              9.50 lakh
+  cagr_pct                     -0.65
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -47.41
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -0.929
+  monthly_excess_t_nw3         -2.59
+  years_beating_nifty          1/8
+  n_closed_positions           2133
+  top3_profit_share            inf
+  avg_gross_exposure_pct       51.0
+  total_return_pct             -5.0
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@A  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              1900
+  win rate after costs         27.6%
+  avg win / avg loss           +13.91% / -5.29%
+  mean net per trade           +0.002%
+  exit mix                     {'STOP': 1358, 'TARGET': 472, 'TIME': 70}
+  stats                        {'signals': 3081, 'entries': 1920, 'slot_full_skips': 630, 'avg_risk_pct': 4.92, 'avg_hold_sessions': 12.8, 'exits': {'STOP': 1358, 'TARGET': 472, 'TIME': 70, 'OPEN_AT_END': 20}, 'target_hit_pct': 24.6, 'win_pct': 27.6}
+  grew 10 lakh to              8.99 lakh
+  cagr_pct                     -1.35
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         16.45
+  max_drawdown_pct             -48.91
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -0.973
+  monthly_excess_t_nw3         -2.84
+  years_beating_nifty          1/8
+  n_closed_positions           1920
+  top3_profit_share            inf
+  avg_gross_exposure_pct       63.7
+  total_return_pct             -10.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+setups B: ('Z', 5) 96736, ('Z', 10) 106236, ('R', 5) 22299, ('R', 10) 24380
+
+======================================================================
+A10@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              668
+  win rate after costs         33.4%
+  avg win / avg loss           +38.37% / -11.44%
+  mean net per trade           +5.190%
+  exit mix                     {'STOP': 389, 'REBALANCE': 274, 'DELISTED': 5}
+  stats                        None
+  grew 10 lakh to              53.05 lakh
+  cagr_pct                     32.12
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -39.29
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      1.092
+  monthly_excess_t_nw3         1.21
+  years_beating_nifty          4/6
+  n_closed_positions           683
+  top3_profit_share            0.58
+  avg_gross_exposure_pct       85.6
+  total_return_pct             430.5
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+  reference check A10@B H0 vs A10 in data/buystop_mix_result.txt: file (32.12, -39.29) run (32.12, -39.29) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              3933
+  win rate after costs         45.3%
+  avg win / avg loss           +10.33% / -4.73%
+  mean net per trade           +2.084%
+  exit mix                     {'CLOSE_BELOW': 2289, 'TARGET': 1583, 'TIME': 58, 'DELISTED': 3}
+  stats                        None
+  grew 10 lakh to              430.64 lakh
+  cagr_pct                     87.41
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -34.42
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      3.992
+  monthly_excess_t_nw3         6.13
+  years_beating_nifty          5/6
+  n_closed_positions           3952
+  top3_profit_share            0.06
+  avg_gross_exposure_pct       88.7
+  total_return_pct             4206.4
+  verdict                      EDGE DEMONSTRATED (provisional; next is paper trading)
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [PASS] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@B H0 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (87.41, -34.42) run (87.41, -34.42) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2436
+  win rate after costs         38.0%
+  avg win / avg loss           +9.11% / -6.58%
+  mean net per trade           -0.613%
+  exit mix                     {'STOP': 1465, 'TARGET': 958, 'TIME': 12, 'DELISTED': 1}
+  stats                        {'signals': 4112, 'entries': 2456, 'slot_full_skips': 623, 'avg_risk_pct': 5.01, 'avg_hold_sessions': 6.1, 'exits': {'STOP': 1465, 'TARGET': 958, 'OPEN_AT_END': 20, 'TIME': 12, 'DELISTED': 1}, 'target_hit_pct': 39.0, 'win_pct': 38.0}
+  grew 10 lakh to              4.43 lakh
+  cagr_pct                     -12.7
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -60.85
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.649
+  monthly_excess_t_nw3         -3.4
+  years_beating_nifty          0/6
+  n_closed_positions           2456
+  top3_profit_share            inf
+  avg_gross_exposure_pct       48.8
+  total_return_pct             -55.7
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2146
+  win rate after costs         30.3%
+  avg win / avg loss           +13.51% / -6.49%
+  mean net per trade           -0.421%
+  exit mix                     {'STOP': 1460, 'TARGET': 656, 'TIME': 29, 'DELISTED': 1}
+  stats                        {'signals': 4086, 'entries': 2165, 'slot_full_skips': 1018, 'avg_risk_pct': 4.89, 'avg_hold_sessions': 8.8, 'exits': {'STOP': 1460, 'TARGET': 656, 'TIME': 29, 'OPEN_AT_END': 19, 'DELISTED': 1}, 'target_hit_pct': 30.3, 'win_pct': 30.3}
+  grew 10 lakh to              5.82 lakh
+  cagr_pct                     -8.63
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -52.32
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.258
+  monthly_excess_t_nw3         -3.05
+  years_beating_nifty          0/6
+  n_closed_positions           2165
+  top3_profit_share            inf
+  avg_gross_exposure_pct       62.8
+  total_return_pct             -41.8
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2529
+  win rate after costs         38.6%
+  avg win / avg loss           +9.25% / -6.65%
+  mean net per trade           -0.519%
+  exit mix                     {'STOP': 1509, 'TARGET': 1005, 'TIME': 14, 'DELISTED': 1}
+  stats                        {'signals': 4379, 'entries': 2549, 'slot_full_skips': 755, 'avg_risk_pct': 5.09, 'avg_hold_sessions': 6.3, 'exits': {'STOP': 1509, 'TARGET': 1005, 'OPEN_AT_END': 20, 'TIME': 14, 'DELISTED': 1}, 'target_hit_pct': 39.4, 'win_pct': 38.6}
+  grew 10 lakh to              4.71 lakh
+  cagr_pct                     -11.81
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -58.3
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.54
+  monthly_excess_t_nw3         -3.37
+  years_beating_nifty          0/6
+  n_closed_positions           2549
+  top3_profit_share            inf
+  avg_gross_exposure_pct       52.9
+  total_return_pct             -52.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              2180
+  win rate after costs         30.8%
+  avg win / avg loss           +13.65% / -6.53%
+  mean net per trade           -0.316%
+  exit mix                     {'STOP': 1473, 'TARGET': 673, 'TIME': 33, 'DELISTED': 1}
+  stats                        {'signals': 4348, 'entries': 2198, 'slot_full_skips': 1233, 'avg_risk_pct': 4.93, 'avg_hold_sessions': 9.2, 'exits': {'STOP': 1473, 'TARGET': 673, 'TIME': 33, 'OPEN_AT_END': 18, 'DELISTED': 1}, 'target_hit_pct': 30.6, 'win_pct': 30.8}
+  grew 10 lakh to              5.93 lakh
+  cagr_pct                     -8.36
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -53.0
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.21
+  monthly_excess_t_nw3         -2.96
+  years_beating_nifty          0/6
+  n_closed_positions           2198
+  top3_profit_share            inf
+  avg_gross_exposure_pct       65.8
+  total_return_pct             -40.7
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              1452
+  win rate after costs         36.4%
+  avg win / avg loss           +9.83% / -6.87%
+  mean net per trade           -0.797%
+  exit mix                     {'STOP': 906, 'TARGET': 537, 'TIME': 8, 'DELISTED': 1}
+  stats                        {'signals': 2306, 'entries': 1469, 'slot_full_skips': 113, 'avg_risk_pct': 5.46, 'avg_hold_sessions': 6.5, 'exits': {'STOP': 906, 'TARGET': 537, 'OPEN_AT_END': 17, 'TIME': 8, 'DELISTED': 1}, 'target_hit_pct': 36.6, 'win_pct': 36.4}
+  grew 10 lakh to              5.29 lakh
+  cagr_pct                     -10.08
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -49.15
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.496
+  monthly_excess_t_nw3         -3.41
+  years_beating_nifty          1/6
+  n_closed_positions           1469
+  top3_profit_share            inf
+  avg_gross_exposure_pct       30.9
+  total_return_pct             -47.1
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              1380
+  win rate after costs         29.4%
+  avg win / avg loss           +15.20% / -6.82%
+  mean net per trade           -0.344%
+  exit mix                     {'STOP': 960, 'TARGET': 404, 'TIME': 15, 'DELISTED': 1}
+  stats                        {'signals': 2284, 'entries': 1398, 'slot_full_skips': 183, 'avg_risk_pct': 5.43, 'avg_hold_sessions': 8.6, 'exits': {'STOP': 960, 'TARGET': 404, 'OPEN_AT_END': 18, 'TIME': 15, 'DELISTED': 1}, 'target_hit_pct': 28.9, 'win_pct': 29.4}
+  grew 10 lakh to              7.13 lakh
+  cagr_pct                     -5.49
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -43.97
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.035
+  monthly_excess_t_nw3         -3.04
+  years_beating_nifty          1/6
+  n_closed_positions           1398
+  top3_profit_share            inf
+  avg_gross_exposure_pct       39.2
+  total_return_pct             -28.7
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              1538
+  win rate after costs         36.8%
+  avg win / avg loss           +10.00% / -7.00%
+  mean net per trade           -0.741%
+  exit mix                     {'STOP': 952, 'TARGET': 575, 'TIME': 10, 'DELISTED': 1}
+  stats                        {'signals': 2457, 'entries': 1555, 'slot_full_skips': 134, 'avg_risk_pct': 5.57, 'avg_hold_sessions': 6.9, 'exits': {'STOP': 952, 'TARGET': 575, 'OPEN_AT_END': 17, 'TIME': 10, 'DELISTED': 1}, 'target_hit_pct': 37.0, 'win_pct': 36.8}
+  grew 10 lakh to              5.25 lakh
+  cagr_pct                     -10.21
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -50.86
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.506
+  monthly_excess_t_nw3         -3.51
+  years_beating_nifty          1/6
+  n_closed_positions           1555
+  top3_profit_share            inf
+  avg_gross_exposure_pct       34.9
+  total_return_pct             -47.5
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@B  H0 2001-01-01 -> 2006-12-31
+======================================================================
+  trades (closed)              1444
+  win rate after costs         29.8%
+  avg win / avg loss           +15.27% / -6.96%
+  mean net per trade           -0.340%
+  exit mix                     {'STOP': 1000, 'TARGET': 427, 'TIME': 16, 'DELISTED': 1}
+  stats                        {'signals': 2430, 'entries': 1462, 'slot_full_skips': 237, 'avg_risk_pct': 5.52, 'avg_hold_sessions': 9.1, 'exits': {'STOP': 1000, 'TARGET': 427, 'OPEN_AT_END': 18, 'TIME': 16, 'DELISTED': 1}, 'target_hit_pct': 29.2, 'win_pct': 29.8}
+  grew 10 lakh to              7.02 lakh
+  cagr_pct                     -5.75
+  nifty_cagr_pct               21.19
+  ew_universe_cagr_pct         34.38
+  max_drawdown_pct             -47.05
+  nifty_max_drawdown_pct       -39.7
+  monthly_excess_mean_pct      -2.029
+  monthly_excess_t_nw3         -3.11
+  years_beating_nifty          1/6
+  n_closed_positions           1462
+  top3_profit_share            inf
+  avg_gross_exposure_pct       43.4
+  total_return_pct             -29.8
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+A10@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              1110
+  win rate after costs         34.2%
+  avg win / avg loss           +27.50% / -10.35%
+  mean net per trade           +2.606%
+  exit mix                     {'STOP': 637, 'REBALANCE': 468, 'DELISTED': 5}
+  stats                        None
+  grew 10 lakh to              31.45 lakh
+  cagr_pct                     12.15
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -58.58
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      0.433
+  monthly_excess_t_nw3         0.8
+  years_beating_nifty          6/10
+  n_closed_positions           1127
+  top3_profit_share            0.37
+  avg_gross_exposure_pct       85.1
+  total_return_pct             214.5
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check A10@B W2 vs A10 in data/buystop_mix_result.txt: file (12.15, -58.58) run (12.15, -58.58) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              5577
+  win rate after costs         35.0%
+  avg win / avg loss           +9.05% / -3.93%
+  mean net per trade           +0.612%
+  exit mix                     {'CLOSE_BELOW': 3733, 'TARGET': 1741, 'TIME': 99, 'DELISTED': 4}
+  stats                        None
+  grew 10 lakh to              42.27 lakh
+  cagr_pct                     15.52
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -37.9
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      0.582
+  monthly_excess_t_nw3         1.34
+  years_beating_nifty          6/10
+  n_closed_positions           5597
+  top3_profit_share            0.08
+  avg_gross_exposure_pct       86.2
+  total_return_pct             322.7
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@B W2 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (15.52, -37.9) run (15.52, -37.9) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3730
+  win rate after costs         36.0%
+  avg win / avg loss           +7.90% / -5.47%
+  mean net per trade           -0.655%
+  exit mix                     {'STOP': 2356, 'TARGET': 1331, 'TIME': 42, 'DELISTED': 1}
+  stats                        {'signals': 6403, 'entries': 3739, 'slot_full_skips': 1453, 'avg_risk_pct': 4.52, 'avg_hold_sessions': 7.6, 'exits': {'STOP': 2356, 'TARGET': 1331, 'TIME': 42, 'OPEN_AT_END': 9, 'DELISTED': 1}, 'target_hit_pct': 35.6, 'win_pct': 36.0}
+  grew 10 lakh to              2.64 lakh
+  cagr_pct                     -12.48
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -76.09
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.782
+  monthly_excess_t_nw3         -3.5
+  years_beating_nifty          2/10
+  n_closed_positions           3739
+  top3_profit_share            inf
+  avg_gross_exposure_pct       57.7
+  total_return_pct             -73.6
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3241
+  win rate after costs         27.6%
+  avg win / avg loss           +11.48% / -5.39%
+  mean net per trade           -0.728%
+  exit mix                     {'STOP': 2319, 'TARGET': 844, 'TIME': 77, 'DELISTED': 1}
+  stats                        {'signals': 6353, 'entries': 3252, 'slot_full_skips': 1992, 'avg_risk_pct': 4.45, 'avg_hold_sessions': 10.1, 'exits': {'STOP': 2319, 'TARGET': 844, 'TIME': 77, 'OPEN_AT_END': 11, 'DELISTED': 1}, 'target_hit_pct': 26.0, 'win_pct': 27.6}
+  grew 10 lakh to              2.77 lakh
+  cagr_pct                     -12.04
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -76.66
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.674
+  monthly_excess_t_nw3         -3.35
+  years_beating_nifty          2/10
+  n_closed_positions           3252
+  top3_profit_share            inf
+  avg_gross_exposure_pct       66.5
+  total_return_pct             -72.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3809
+  win rate after costs         36.1%
+  avg win / avg loss           +8.06% / -5.54%
+  mean net per trade           -0.629%
+  exit mix                     {'STOP': 2401, 'TARGET': 1354, 'TIME': 53, 'DELISTED': 1}
+  stats                        {'signals': 6900, 'entries': 3821, 'slot_full_skips': 1829, 'avg_risk_pct': 4.61, 'avg_hold_sessions': 8.0, 'exits': {'STOP': 2401, 'TARGET': 1354, 'TIME': 53, 'OPEN_AT_END': 12, 'DELISTED': 1}, 'target_hit_pct': 35.4, 'win_pct': 36.1}
+  grew 10 lakh to              2.64 lakh
+  cagr_pct                     -12.46
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -76.17
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.77
+  monthly_excess_t_nw3         -3.57
+  years_beating_nifty          2/10
+  n_closed_positions           3821
+  top3_profit_share            inf
+  avg_gross_exposure_pct       61.5
+  total_return_pct             -73.6
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              3275
+  win rate after costs         27.5%
+  avg win / avg loss           +11.55% / -5.45%
+  mean net per trade           -0.771%
+  exit mix                     {'STOP': 2344, 'TARGET': 841, 'TIME': 89, 'DELISTED': 1}
+  stats                        {'signals': 6842, 'entries': 3289, 'slot_full_skips': 2409, 'avg_risk_pct': 4.53, 'avg_hold_sessions': 10.5, 'exits': {'STOP': 2344, 'TARGET': 841, 'TIME': 89, 'OPEN_AT_END': 14, 'DELISTED': 1}, 'target_hit_pct': 25.6, 'win_pct': 27.5}
+  grew 10 lakh to              2.53 lakh
+  cagr_pct                     -12.85
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -78.12
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.746
+  monthly_excess_t_nw3         -3.56
+  years_beating_nifty          1/10
+  n_closed_positions           3289
+  top3_profit_share            inf
+  avg_gross_exposure_pct       69.7
+  total_return_pct             -74.7
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              2140
+  win rate after costs         34.7%
+  avg win / avg loss           +8.82% / -5.84%
+  mean net per trade           -0.754%
+  exit mix                     {'STOP': 1384, 'TARGET': 732, 'TIME': 23, 'DELISTED': 1}
+  stats                        {'signals': 3175, 'entries': 2151, 'slot_full_skips': 163, 'avg_risk_pct': 4.97, 'avg_hold_sessions': 8.7, 'exits': {'STOP': 1384, 'TARGET': 732, 'TIME': 23, 'OPEN_AT_END': 11, 'DELISTED': 1}, 'target_hit_pct': 34.0, 'win_pct': 34.7}
+  grew 10 lakh to              4.22 lakh
+  cagr_pct                     -8.27
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -61.22
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.384
+  monthly_excess_t_nw3         -2.41
+  years_beating_nifty          3/10
+  n_closed_positions           2151
+  top3_profit_share            inf
+  avg_gross_exposure_pct       38.0
+  total_return_pct             -57.8
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              1965
+  win rate after costs         27.2%
+  avg win / avg loss           +13.03% / -5.78%
+  mean net per trade           -0.668%
+  exit mix                     {'STOP': 1412, 'TARGET': 492, 'TIME': 60, 'DELISTED': 1}
+  stats                        {'signals': 3106, 'entries': 1978, 'slot_full_skips': 314, 'avg_risk_pct': 4.96, 'avg_hold_sessions': 11.8, 'exits': {'STOP': 1412, 'TARGET': 492, 'TIME': 60, 'OPEN_AT_END': 13, 'DELISTED': 1}, 'target_hit_pct': 24.9, 'win_pct': 27.2}
+  grew 10 lakh to              4.78 lakh
+  cagr_pct                     -7.11
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -64.5
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.257
+  monthly_excess_t_nw3         -2.23
+  years_beating_nifty          3/10
+  n_closed_positions           1978
+  top3_profit_share            inf
+  avg_gross_exposure_pct       47.3
+  total_return_pct             -52.2
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              2260
+  win rate after costs         35.4%
+  avg win / avg loss           +9.11% / -5.91%
+  mean net per trade           -0.601%
+  exit mix                     {'STOP': 1446, 'TARGET': 784, 'TIME': 29, 'DELISTED': 1}
+  stats                        {'signals': 3433, 'entries': 2273, 'slot_full_skips': 263, 'avg_risk_pct': 5.08, 'avg_hold_sessions': 9.3, 'exits': {'STOP': 1446, 'TARGET': 784, 'TIME': 29, 'OPEN_AT_END': 13, 'DELISTED': 1}, 'target_hit_pct': 34.5, 'win_pct': 35.4}
+  grew 10 lakh to              4.74 lakh
+  cagr_pct                     -7.19
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -58.67
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.273
+  monthly_excess_t_nw3         -2.23
+  years_beating_nifty          3/10
+  n_closed_positions           2273
+  top3_profit_share            inf
+  avg_gross_exposure_pct       42.8
+  total_return_pct             -52.6
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@B  W2 2008-01-01 -> 2017-12-31
+======================================================================
+  trades (closed)              2051
+  win rate after costs         27.6%
+  avg win / avg loss           +13.16% / -5.87%
+  mean net per trade           -0.618%
+  exit mix                     {'STOP': 1466, 'TARGET': 515, 'TIME': 69, 'DELISTED': 1}
+  stats                        {'signals': 3355, 'entries': 2067, 'slot_full_skips': 454, 'avg_risk_pct': 5.07, 'avg_hold_sessions': 12.4, 'exits': {'STOP': 1466, 'TARGET': 515, 'TIME': 69, 'OPEN_AT_END': 16, 'DELISTED': 1}, 'target_hit_pct': 24.9, 'win_pct': 27.6}
+  grew 10 lakh to              4.81 lakh
+  cagr_pct                     -7.07
+  nifty_cagr_pct               5.54
+  ew_universe_cagr_pct         5.14
+  max_drawdown_pct             -63.75
+  nifty_max_drawdown_pct       -59.86
+  monthly_excess_mean_pct      -1.238
+  monthly_excess_t_nw3         -2.18
+  years_beating_nifty          3/10
+  n_closed_positions           2067
+  top3_profit_share            inf
+  avg_gross_exposure_pct       52.1
+  total_return_pct             -51.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+A10@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              817
+  win rate after costs         35.6%
+  avg win / avg loss           +32.75% / -9.75%
+  mean net per trade           +5.387%
+  exit mix                     {'STOP': 436, 'REBALANCE': 381}
+  stats                        None
+  grew 10 lakh to              51.25 lakh
+  cagr_pct                     23.22
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -41.36
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      1.122
+  monthly_excess_t_nw3         1.46
+  years_beating_nifty          6/8
+  n_closed_positions           826
+  top3_profit_share            0.47
+  avg_gross_exposure_pct       88.2
+  total_return_pct             412.5
+  verdict                      NO DEMONSTRATED EDGE
+    [PASS] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check A10@B W1 vs A10 in data/buystop_mix_result.txt: file (23.22, -41.36) run (23.22, -41.36) -> MATCH
+
+======================================================================
+EAE_Z_B0_TGT_L4@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              4767
+  win rate after costs         32.3%
+  avg win / avg loss           +8.79% / -3.44%
+  mean net per trade           +0.512%
+  exit mix                     {'CLOSE_BELOW': 3311, 'TARGET': 1397, 'TIME': 59}
+  stats                        None
+  grew 10 lakh to              28.99 lakh
+  cagr_pct                     14.57
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -29.46
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      0.364
+  monthly_excess_t_nw3         0.96
+  years_beating_nifty          6/8
+  n_closed_positions           4787
+  top3_profit_share            0.11
+  avg_gross_exposure_pct       86.6
+  total_return_pct             189.9
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [PASS] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [PASS] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [PASS] top-3 positions < 50% of profit
+  reference check EAE_Z_B0_TGT_L4@B W1 vs EAE_Z_B0_TGT_L4 in data/entry_at_exit_result.txt: file (14.57, -29.46) run (14.57, -29.46) -> MATCH
+
+======================================================================
+FBD_Z_W5_R2@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              3004
+  win rate after costs         34.7%
+  avg win / avg loss           +8.57% / -4.97%
+  mean net per trade           -0.268%
+  exit mix                     {'STOP': 1954, 'TARGET': 1029, 'TIME': 21}
+  stats                        {'signals': 5075, 'entries': 3023, 'slot_full_skips': 1274, 'avg_risk_pct': 4.46, 'avg_hold_sessions': 7.5, 'exits': {'STOP': 1954, 'TARGET': 1029, 'TIME': 21, 'OPEN_AT_END': 19}, 'target_hit_pct': 34.0, 'win_pct': 34.7}
+  grew 10 lakh to              6.17 lakh
+  cagr_pct                     -5.99
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -54.14
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.316
+  monthly_excess_t_nw3         -3.42
+  years_beating_nifty          0/8
+  n_closed_positions           3023
+  top3_profit_share            inf
+  avg_gross_exposure_pct       58.7
+  total_return_pct             -38.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W5_R3@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              2645
+  win rate after costs         27.3%
+  avg win / avg loss           +12.10% / -4.85%
+  mean net per trade           -0.233%
+  exit mix                     {'STOP': 1907, 'TARGET': 672, 'TIME': 65, 'DELISTED': 1}
+  stats                        {'signals': 5032, 'entries': 2664, 'slot_full_skips': 1671, 'avg_risk_pct': 4.38, 'avg_hold_sessions': 10.2, 'exits': {'STOP': 1907, 'TARGET': 672, 'TIME': 65, 'OPEN_AT_END': 19, 'DELISTED': 1}, 'target_hit_pct': 25.2, 'win_pct': 27.3}
+  grew 10 lakh to              6.67 lakh
+  cagr_pct                     -5.04
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -56.99
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.209
+  monthly_excess_t_nw3         -2.92
+  years_beating_nifty          0/8
+  n_closed_positions           2664
+  top3_profit_share            inf
+  avg_gross_exposure_pct       70.4
+  total_return_pct             -33.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R2@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              3130
+  win rate after costs         34.9%
+  avg win / avg loss           +8.74% / -5.08%
+  mean net per trade           -0.260%
+  exit mix                     {'STOP': 2029, 'TARGET': 1077, 'TIME': 24}
+  stats                        {'signals': 5558, 'entries': 3150, 'slot_full_skips': 1595, 'avg_risk_pct': 4.56, 'avg_hold_sessions': 8.1, 'exits': {'STOP': 2029, 'TARGET': 1077, 'TIME': 24, 'OPEN_AT_END': 20}, 'target_hit_pct': 34.2, 'win_pct': 34.9}
+  grew 10 lakh to              6.05 lakh
+  cagr_pct                     -6.22
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -55.39
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.33
+  monthly_excess_t_nw3         -3.31
+  years_beating_nifty          0/8
+  n_closed_positions           3150
+  top3_profit_share            inf
+  avg_gross_exposure_pct       65.3
+  total_return_pct             -39.5
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_Z_W10_R3@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              2721
+  win rate after costs         27.7%
+  avg win / avg loss           +12.11% / -4.93%
+  mean net per trade           -0.201%
+  exit mix                     {'STOP': 1948, 'TARGET': 695, 'TIME': 77, 'DELISTED': 1}
+  stats                        {'signals': 5510, 'entries': 2741, 'slot_full_skips': 2066, 'avg_risk_pct': 4.44, 'avg_hold_sessions': 10.6, 'exits': {'STOP': 1948, 'TARGET': 695, 'TIME': 77, 'OPEN_AT_END': 20, 'DELISTED': 1}, 'target_hit_pct': 25.4, 'win_pct': 27.7}
+  grew 10 lakh to              6.87 lakh
+  cagr_pct                     -4.68
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -59.3
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.174
+  monthly_excess_t_nw3         -2.6
+  years_beating_nifty          1/8
+  n_closed_positions           2741
+  top3_profit_share            inf
+  avg_gross_exposure_pct       75.1
+  total_return_pct             -31.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [FAIL] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R2@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              1771
+  win rate after costs         35.3%
+  avg win / avg loss           +9.27% / -5.34%
+  mean net per trade           -0.172%
+  exit mix                     {'STOP': 1138, 'TARGET': 615, 'TIME': 17, 'DELISTED': 1}
+  stats                        {'signals': 2499, 'entries': 1784, 'slot_full_skips': 114, 'avg_risk_pct': 4.88, 'avg_hold_sessions': 8.6, 'exits': {'STOP': 1138, 'TARGET': 615, 'TIME': 17, 'OPEN_AT_END': 13, 'DELISTED': 1}, 'target_hit_pct': 34.5, 'win_pct': 35.3}
+  grew 10 lakh to              8.20 lakh
+  cagr_pct                     -2.51
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -36.68
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.092
+  monthly_excess_t_nw3         -3.01
+  years_beating_nifty          1/8
+  n_closed_positions           1784
+  top3_profit_share            inf
+  avg_gross_exposure_pct       39.8
+  total_return_pct             -18.0
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W5_R3@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              1639
+  win rate after costs         28.5%
+  avg win / avg loss           +13.19% / -5.28%
+  mean net per trade           -0.015%
+  exit mix                     {'STOP': 1161, 'TARGET': 425, 'TIME': 51, 'DELISTED': 2}
+  stats                        {'signals': 2444, 'entries': 1654, 'slot_full_skips': 218, 'avg_risk_pct': 4.85, 'avg_hold_sessions': 11.8, 'exits': {'STOP': 1161, 'TARGET': 425, 'TIME': 51, 'OPEN_AT_END': 15, 'DELISTED': 2}, 'target_hit_pct': 25.7, 'win_pct': 28.5}
+  grew 10 lakh to              9.17 lakh
+  cagr_pct                     -1.11
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -42.58
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -0.948
+  monthly_excess_t_nw3         -2.64
+  years_beating_nifty          2/8
+  n_closed_positions           1654
+  top3_profit_share            inf
+  avg_gross_exposure_pct       51.1
+  total_return_pct             -8.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R2@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              1923
+  win rate after costs         35.2%
+  avg win / avg loss           +9.57% / -5.46%
+  mean net per trade           -0.177%
+  exit mix                     {'STOP': 1234, 'TARGET': 660, 'TIME': 28, 'DELISTED': 1}
+  stats                        {'signals': 2763, 'entries': 1937, 'slot_full_skips': 189, 'avg_risk_pct': 5.03, 'avg_hold_sessions': 9.5, 'exits': {'STOP': 1234, 'TARGET': 660, 'TIME': 28, 'OPEN_AT_END': 14, 'DELISTED': 1}, 'target_hit_pct': 34.1, 'win_pct': 35.2}
+  grew 10 lakh to              7.87 lakh
+  cagr_pct                     -3.01
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -38.97
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -1.121
+  monthly_excess_t_nw3         -3.01
+  years_beating_nifty          2/8
+  n_closed_positions           1937
+  top3_profit_share            inf
+  avg_gross_exposure_pct       47.5
+  total_return_pct             -21.3
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+FBD_R_W10_R3@B  W1 2019-01-01 -> 2026-10-30
+======================================================================
+  trades (closed)              1733
+  win rate after costs         28.5%
+  avg win / avg loss           +13.40% / -5.37%
+  mean net per trade           -0.019%
+  exit mix                     {'STOP': 1223, 'TARGET': 442, 'TIME': 66, 'DELISTED': 2}
+  stats                        {'signals': 2699, 'entries': 1749, 'slot_full_skips': 368, 'avg_risk_pct': 4.97, 'avg_hold_sessions': 12.8, 'exits': {'STOP': 1223, 'TARGET': 442, 'TIME': 66, 'OPEN_AT_END': 16, 'DELISTED': 2}, 'target_hit_pct': 25.3, 'win_pct': 28.5}
+  grew 10 lakh to              9.15 lakh
+  cagr_pct                     -1.13
+  nifty_cagr_pct               10.03
+  ew_universe_cagr_pct         13.8
+  max_drawdown_pct             -45.61
+  nifty_max_drawdown_pct       -38.44
+  monthly_excess_mean_pct      -0.937
+  monthly_excess_t_nw3         -2.51
+  years_beating_nifty          1/8
+  n_closed_positions           1749
+  top3_profit_share            inf
+  avg_gross_exposure_pct       58.1
+  total_return_pct             -8.5
+  verdict                      NO DEMONSTRATED EDGE
+    [FAIL] CAGR beats Nifty by >= 5 pp/yr
+    [FAIL] CAGR beats PIT equal-weight universe
+    [FAIL] monthly excess t (NW3) >= 2
+    [FAIL] beats Nifty in >= 4 calendar years
+    [PASS] max drawdown within Nifty's - 10 pp
+    [FAIL] top-3 positions < 50% of profit
+
+======================================================================
+SUMMARY: CAGR % (max DD %, checks /6). Nifty 50 CAGR: {'H0': np.float64(21.19), 'W2': np.float64(5.54), 'W1': np.float64(10.03)}
+======================================================================
+  A10@ALL                      H0 37.52 (-38.0, 4/6) | W2 13.17 (-59.0, 5/6) | W1 26.36 (-39.4, 5/6)
+  FBD_Z_W5_R2@ALL              H0 -31.75 (-91.6, 0/6) | W2 -22.74 (-93.1, 0/6) | W1 -9.91 (-63.7, 0/6)
+  FBD_Z_W5_R3@ALL              H0 -23.27 (-83.5, 0/6) | W2 -20.25 (-90.7, 0/6) | W1 -7.01 (-59.0, 0/6)
+  FBD_Z_W10_R2@ALL             H0 -30.14 (-90.4, 0/6) | W2 -22.51 (-92.8, 0/6) | W1 -9.18 (-64.7, 0/6)
+  FBD_Z_W10_R3@ALL             H0 -21.22 (-80.8, 0/6) | W2 -21.32 (-91.5, 0/6) | W1 -5.78 (-58.4, 0/6)
+  FBD_R_W5_R2@ALL              H0 -20.74 (-76.0, 0/6) | W2 -12.06 (-75.6, 0/6) | W1 -6.13 (-59.4, 0/6)
+  FBD_R_W5_R3@ALL              H0 -16.71 (-68.4, 0/6) | W2 -10.28 (-72.6, 0/6) | W1 -5.30 (-56.0, 0/6)
+  FBD_R_W10_R2@ALL             H0 -21.12 (-76.8, 0/6) | W2 -12.63 (-76.7, 0/6) | W1 -7.45 (-60.3, 0/6)
+  FBD_R_W10_R3@ALL             H0 -15.59 (-65.7, 0/6) | W2 -10.85 (-74.2, 0/6) | W1 -4.78 (-58.6, 0/6)
+  A10@A                        H0 23.87 (-42.7, 3/6) | W2 11.28 (-58.9, 5/6) | W1 25.93 (-32.5, 6/6)
+  FBD_Z_W5_R2@A                H0 -20.77 (-78.5, 0/6) | W2 -11.53 (-75.5, 0/6) | W1 -2.69 (-44.1, 1/6)
+  FBD_Z_W5_R3@A                H0 -18.62 (-76.0, 0/6) | W2 -11.55 (-74.2, 0/6) | W1 0.40 (-40.6, 1/6)
+  FBD_Z_W10_R2@A               H0 -20.10 (-77.8, 0/6) | W2 -13.16 (-78.8, 0/6) | W1 -0.93 (-43.3, 1/6)
+  FBD_Z_W10_R3@A               H0 -18.58 (-76.6, 0/6) | W2 -11.57 (-75.0, 0/6) | W1 1.03 (-42.1, 1/6)
+  FBD_R_W5_R2@A                H0 -10.03 (-49.6, 1/6) | W2 -6.05 (-54.5, 1/6) | W1 -1.71 (-44.6, 1/6)
+  FBD_R_W5_R3@A                H0 -5.38 (-33.6, 1/6) | W2 -5.16 (-53.3, 1/6) | W1 -1.07 (-48.6, 0/6)
+  FBD_R_W10_R2@A               H0 -8.96 (-45.9, 1/6) | W2 -7.30 (-60.0, 1/6) | W1 -0.65 (-47.4, 1/6)
+  FBD_R_W10_R3@A               H0 -2.32 (-23.1, 1/6) | W2 -5.83 (-55.6, 1/6) | W1 -1.35 (-48.9, 0/6)
+  A10@B                        H0 32.12 (-39.3, 3/6) | W2 12.15 (-58.6, 5/6) | W1 23.22 (-41.4, 5/6)
+  FBD_Z_W5_R2@B                H0 -12.70 (-60.9, 0/6) | W2 -12.48 (-76.1, 0/6) | W1 -5.99 (-54.1, 0/6)
+  FBD_Z_W5_R3@B                H0 -8.63 (-52.3, 0/6) | W2 -12.04 (-76.7, 0/6) | W1 -5.04 (-57.0, 0/6)
+  FBD_Z_W10_R2@B               H0 -11.81 (-58.3, 0/6) | W2 -12.46 (-76.2, 0/6) | W1 -6.22 (-55.4, 0/6)
+  FBD_Z_W10_R3@B               H0 -8.36 (-53.0, 0/6) | W2 -12.85 (-78.1, 0/6) | W1 -4.68 (-59.3, 0/6)
+  FBD_R_W5_R2@B                H0 -10.08 (-49.1, 1/6) | W2 -8.27 (-61.2, 1/6) | W1 -2.51 (-36.7, 1/6)
+  FBD_R_W5_R3@B                H0 -5.49 (-44.0, 1/6) | W2 -7.11 (-64.5, 1/6) | W1 -1.11 (-42.6, 1/6)
+  FBD_R_W10_R2@B               H0 -10.21 (-50.9, 0/6) | W2 -7.19 (-58.7, 1/6) | W1 -3.01 (-39.0, 1/6)
+  FBD_R_W10_R3@B               H0 -5.75 (-47.0, 1/6) | W2 -7.07 (-63.8, 1/6) | W1 -1.13 (-45.6, 1/6)
+
+TRADE SHAPE (all stocks): win % | target hit % | avg risk % | avg hold
+  FBD_Z_W5_R2          H0 win 36.3 tg 38.0 rk 4.48 hd 5.1 | W2 win 35.5 tg 35.5 rk 4.16 hd 6.1 | W1 win 34.2 tg 33.6 rk 3.97 hd 6.4
+  FBD_Z_W5_R3          H0 win 29.4 tg 29.9 rk 4.33 hd 7.0 | W2 win 27.4 tg 26.2 rk 4.07 hd 8.1 | W1 win 26.7 tg 25.0 rk 3.88 hd 8.4
+  FBD_Z_W10_R2         H0 win 36.9 tg 38.5 rk 4.54 hd 5.3 | W2 win 35.5 tg 35.5 rk 4.22 hd 6.4 | W1 win 34.4 tg 33.8 rk 4.03 hd 6.7
+  FBD_Z_W10_R3         H0 win 29.7 tg 30.2 rk 4.41 hd 7.3 | W2 win 27.3 tg 26.0 rk 4.11 hd 8.3 | W1 win 26.9 tg 25.2 rk 3.94 hd 8.7
+  FBD_R_W5_R2          H0 win 35.2 tg 36.2 rk 5.09 hd 6.0 | W2 win 35.3 tg 34.6 rk 4.76 hd 7.9 | W1 win 34.0 tg 33.3 rk 4.54 hd 7.7
+  FBD_R_W5_R3          H0 win 28.3 tg 28.0 rk 5.02 hd 7.8 | W2 win 27.8 tg 25.3 rk 4.69 hd 10.6 | W1 win 26.7 tg 24.5 rk 4.47 hd 10.6
+  FBD_R_W10_R2         H0 win 35.5 tg 36.4 rk 5.17 hd 6.3 | W2 win 35.0 tg 34.1 rk 4.85 hd 8.5 | W1 win 33.9 tg 33.1 rk 4.64 hd 8.3
+  FBD_R_W10_R3         H0 win 28.4 tg 28.0 rk 5.06 hd 8.2 | W2 win 28.1 tg 25.4 rk 4.77 hd 11.0 | W1 win 26.9 tg 24.4 rk 4.55 hd 11.1
+
+YEAR BY YEAR, all stocks, % return per calendar year (part years at window edges)
+  code                   2001   2002   2003   2004   2005   2006   2008   2009   2010   2011   2012   2013   2014   2015   2016   2017   2019   2020   2021   2022   2023   2024   2025   2026
+  FBD_Z_W5_R2           -37.0  -45.2    4.2  -41.5  -24.8  -35.8  -54.9   12.7  -33.4  -29.0  -11.7  -29.5   -3.5   -9.9  -43.2    2.8   -7.6   12.2    0.9  -16.0   34.4  -31.2  -26.1  -26.4
+  FBD_Z_W5_R3           -39.1  -42.3   21.3   -7.5  -19.7  -35.4  -62.7   26.8  -29.2  -26.6    2.4  -25.3    2.9  -11.7  -39.3    0.6   -6.1    9.4    9.6  -16.3   41.3  -26.8  -28.5  -18.7
+  FBD_Z_W10_R2          -37.2  -43.5   11.2  -40.2  -22.9  -35.9  -57.2   19.9  -28.4  -31.5  -12.4  -28.2   -4.0  -10.5  -41.8   -1.1   -6.1   15.8    4.9  -15.9   34.2  -33.0  -28.3  -23.9
+  FBD_Z_W10_R3          -40.0  -40.9   37.6   -7.3  -14.6  -37.9  -63.8   26.7  -31.1  -26.9   -4.7  -26.0   10.3  -13.8  -38.8   -4.1   -4.3   10.1   13.9  -13.5   39.7  -26.4  -27.3  -19.1
+  FBD_R_W5_R2           -17.7  -20.7   -3.2  -25.1  -22.5  -32.1  -30.9    3.0  -24.4  -19.3   -7.0  -21.3    5.1    2.5  -25.9    9.1   -2.7    0.6    9.7   -2.8   23.1  -13.7  -27.0  -24.7
+  FBD_R_W5_R3           -17.6  -13.0   12.8  -24.1  -25.5  -26.9  -39.8   12.1  -22.0  -21.9  -10.0  -19.3   17.4    6.7  -23.4   18.2   -0.3    8.2    3.5   -6.5   19.3   -5.8  -26.5  -24.4
+  FBD_R_W10_R2          -20.0  -21.8    0.5  -25.4  -23.2  -33.0  -32.1    7.3  -20.3  -24.0   -8.3  -23.4    5.8    3.1  -28.4    7.2   -5.4   -4.1    7.9   -2.1   23.1  -11.9  -26.6  -28.6
+  FBD_R_W10_R3          -20.8  -12.6   20.8  -24.9  -21.4  -26.6  -40.9    8.3  -15.1  -25.2  -11.6  -22.1   23.2    5.2  -23.9   15.1   -0.5    9.1   13.0   -5.6   21.1   -6.5  -28.3  -27.6
+
+VERDICT (each primary: ALL W1 & W2 CAGR >= Nifty + 3.0pp; half B W1 & W2 CAGR > Nifty; ALL H0 CAGR > Nifty):
+  FBD_Z_W10_R2: ALL W2 -22.51 vs Nifty 5.54 + 3 FAIL; ALL W1 -9.18 vs Nifty 10.03 + 3 FAIL; B W2 -12.46 vs Nifty 5.54 FAIL; B W1 -6.22 vs Nifty 10.03 FAIL; ALL H0 -30.14 vs Nifty 21.19 FAIL => FAILS
+  FBD_Z_W10_R3: ALL W2 -21.32 vs Nifty 5.54 + 3 FAIL; ALL W1 -5.78 vs Nifty 10.03 + 3 FAIL; B W2 -12.85 vs Nifty 5.54 FAIL; B W1 -4.68 vs Nifty 10.03 FAIL; ALL H0 -21.22 vs Nifty 21.19 FAIL => FAILS
+  => 0 of 2 primaries passed (IA decides)
