@@ -158,3 +158,16 @@ On IA's request (handoff spec "conviction score (volume profile + delivery)"), t
 - The daily data update also fetches NSE's security-wise delivery file. If that fetch fails, the update and the trading run carry on; the score marks delivery as missing.
 - Review at the 3-month checkpoint: mean net per trade by score bucket, for each track.
 - The offline test of the score is `docs/conviction_sizing_preregistration.md`. It stays a draft until IA freezes it.
+
+## Dated note (2026-12-22 10:30 IST): two tracks added on IA's decision
+
+IA asked to add both strategies that passed their frozen bars and were not yet on the list. Both start with **first fills on 2026-12-23**; nothing is back-filled before that day. They have the same ethical filter, ₹10 lakh notional and checkpoints as the other tracks.
+
+| Track | What it is | Source |
+|---|---|---|
+| T15_EAE_Z | Trader Sasi "Entry at Exit": a limit buy when price returns to a daily support zone; sell at the previous high, or at the next open after a daily close below the zone; 13-week limit; rising 10-month average | `docs/entry_at_exit_preregistration.md` (EAE_Z_B0_TGT_L4 passed, 20 Dec) |
+| T16_TF_FM_B2_LL | Weekly second-flip breakout, exit on a weekly close below the latest swing low, only while the stock is above a rising 10-month average | `docs/weekly_flip_trend_filter_preregistration.md` (TF_FM_b2_LL passed, 28 Nov) |
+
+**Replay check.** I ran `PAPER_ADD_DAY=2026-09-15 paper/check_engine.py 2026-08-31 2026-09-01 2026-11-20`. The engine matched the full-history backtest exactly for all 15 automatic tracks: T15 had 193 trades and T16 had 10. Both are scored with the frozen backtest functions, unchanged.
+
+**What to watch.** T15 trades often (about 800 times a year in the backtest) and relies on limit fills at the zone top. The paper record is the first test of whether those fills and the short holds hold up outside the backtest.

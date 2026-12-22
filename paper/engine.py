@@ -33,7 +33,8 @@ from backtesting.weekly_support import weekly_support_levels
 from tests.run_falcon_v3_patterns import prep3
 from tests.run_portfolio_combo import combine
 from backtesting.dynamic_stops import conf_candidates
-from backtesting.structure_flip import find_signals, run_flip, swing_lows
+from backtesting.structure_flip import filter_signals, find_signals, monthly_uptrend, run_flip, swing_lows
+from backtesting.entry_at_exit import build as eae_build, run_eae
 
 PLAN = "docs/paper_trading_plan.md"
 DATA = "data/pit_v2"
@@ -42,6 +43,7 @@ OUT = os.environ.get("PAPER_OUT", "paper")
 # own dry-run checks on past data (paper/check_engine.py); the live record never sets them.
 RANK_DAY = pd.Timestamp(os.environ.get("PAPER_RANK_DAY", "2026-11-30"))   # first momentum ranking (close)
 DAY_ONE = pd.Timestamp(os.environ.get("PAPER_DAY_ONE", "2026-12-01"))     # first fills
+ADD_DAY = pd.Timestamp(os.environ.get("PAPER_ADD_DAY", "2026-12-23"))     # first fills of T15 / T16 (added 22 Dec)
 LOAD_FROM = pd.Timestamp("2022-01-01")     # history loaded for indicators (checked to reproduce full-history runs)
 EXCLUSIONS = "data/pit_v2/ethical_exclusions.csv"
 CLEARED = "paper/manual/new_listings_cleared.csv"   # IA-reviewed new listings: entity_id, excluded (true/false), note
@@ -60,6 +62,8 @@ TRACKS = {
     "T12_A10_SFM": "A10 + monthly structure flip (b), 50/50 (added 25 Nov)",
     "T13_RS_CONF": "Momentum, confluence stop + risk sizing, no target (probation, added 25 Nov)",
     "T14_WF_B2_LL": "Weekly flip, second breakout, weekly-close exit (probation, added 25 Nov)",
+    "T15_EAE_Z": "Entry at Exit support zone, limit buy, previous-high target (added 22 Dec)",
+    "T16_TF_FM_B2_LL": "Weekly second flip + rising 10-month average (added 22 Dec)",
 }
 
 
@@ -143,7 +147,8 @@ def run_tracks(panel, uni, nifty, indices, end):
     out["T13_RS_CONF"] = run_momentum(panel, RANK_DAY, endm, stop_pct=0.10, stop_mode="conf", risk_frac=0.005,
                                       conf_levels=conf_candidates(panel), stats=st["RS"])
     if end < DAY_ONE:                                    # the ranking day itself: FM / P3 / flips start on day one
-        for code in ("T03_C_F_A", "T04_C_F_A_P3", "T05_C_F_A_O", "T06_C_F_A_P3O", "T07_C_F_A_H", "T12_A10_SFM", "T14_WF_B2_LL"):
+        for code in ("T03_C_F_A", "T04_C_F_A_P3", "T05_C_F_A_O", "T06_C_F_A_P3O", "T07_C_F_A_H", "T12_A10_SFM", "T14_WF_B2_LL",
+                     "T15_EAE_Z", "T16_TF_FM_B2_LL"):
             out[code] = None
         return out, st, pd.DataFrame()
     fm, fmo, fmh = (run_fm_entries(panel, DAY_ONE, end, nifty, indices, mode, r_mult=3.0, **kw)[:2]
@@ -165,6 +170,14 @@ def run_tracks(panel, uni, nifty, indices, end):
     sfm = run_flip(panel, DAY_ONE, end, "M", "b", "STR", find_signals(panel, "M"), swing_lows(panel, "M"))
     out["T12_A10_SFM"] = combine({"F": sfm, "A": A}, "FA", True)
     out["T14_WF_B2_LL"] = run_flip(panel, DAY_ONE, end, "W", "b", "LL", find_signals(panel, "W", second=True), swing_lows(panel, "W"))
+    # T15 / T16 (dated note 2026-12-22 in the plan): first fills on ADD_DAY, frozen backtest functions unchanged
+    if end >= ADD_DAY:
+        fm_trend = monthly_uptrend(panel, "FM")
+        out["T15_EAE_Z"] = run_eae(panel, ADD_DAY, end, eae_build(panel, kinds=("Z",))["Z"], 0.0, "TGT", 4, fm_trend)
+        out["T16_TF_FM_B2_LL"] = run_flip(panel, ADD_DAY, end, "W", "b", "LL",
+                                          filter_signals(find_signals(panel, "W", second=True), fm_trend), swing_lows(panel, "W"))
+    else:
+        out["T15_EAE_Z"] = out["T16_TF_FM_B2_LL"] = None
     return out, st, setups
 
 
