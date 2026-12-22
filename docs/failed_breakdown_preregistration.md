@@ -1,6 +1,6 @@
 # Failed breakdown of a support zone (liquidity sweep and reclaim) — pre-registration
 
-**Status: DRAFT — waiting for IA's "freeze"**
+**Status: FROZEN on 2026-12-22 09:29 IST** (by IA, as drafted)
 
 ## Question
 
